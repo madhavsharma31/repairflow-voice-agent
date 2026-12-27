@@ -1,0 +1,12 @@
+{
+  "model_mode": "local Qwen",
+  "success": {
+    "status": "success",
+    "share_url": "https://aws.smith.langchain.com/public/e3f902ac-b33b-42d6-b878-e2e6c760158a/r"
+  },
+  "failure": {
+    "status": "error",
+    "share_url": "https://aws.smith.langchain.com/public/2a843445-d724-402d-a4c2-4a58ddfef9d4/r"
+  },
+  "verification": "Both shared run API endpoints returned HTTP 200 without credentials; run IDs and outcomes matched."
+}

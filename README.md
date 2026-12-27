@@ -91,14 +91,14 @@ The CLI prints private successful and failed trace URLs after reading back the r
 - `docs/integration.pdf`: one-page diagram + API/webhook/data/failure handling.
 - `docs/review-guide.md`: how to explain the code and three-minute demo.
 
-**Verified:** The public [GitHub Actions run](https://github.com/madhavsharma31/repairflow-voice-agent/actions/runs/52114042155) passed 20/20 tests at the first CI run, including three real PostgreSQL/MongoDB integration tests, all eight required cases with live services, and the complete ten-call batch. Actual outputs are included in evidence/results-live.json and evidence/day-live.json. The same 20 tests and all eight live cases also passed on Windows 11; a 21st safety regression test was added and passed with Docker Desktop; evidence/results-acer.json records that execution. Free local Qwen model mode was also verified on Acer: both bilingual extraction examples, a confirmed booking, and all eight assignment cases with real databases passed. See evidence/local-model-live.json and evidence/results-local-model.json. Hosted LangSmith share links remain to be generated after the replacement key is configured; Gemini is optional and untested. No fake traces or database results are included.
+**Verified:** The public [GitHub Actions run](https://github.com/madhavsharma31/repairflow-voice-agent/actions/runs/52114042155) passed 20/20 tests at the first CI run, including three real PostgreSQL/MongoDB integration tests, all eight required cases with live services, and the complete ten-call batch. Actual outputs are included in evidence/results-live.json and evidence/day-live.json. The same 20 tests and all eight live cases also passed on Windows 11; a 21st safety regression test was added and passed with Docker Desktop; evidence/results-acer.json records that execution. Free local Qwen model mode was also verified on Acer: both bilingual extraction examples, a confirmed booking, and all eight assignment cases with real databases passed. See evidence/local-model-live.json and evidence/results-local-model.json. Both hosted LangSmith traces were generated and independently verified for public read-only access; Gemini is optional and untested. No fake traces or database results are included.
 
 ## Submission checklist
 
 1. Review source and run live tests.
 2. Publish repository to GitHub with no keys, real data, logs containing secrets or virtual environment.
 3. Record your own three-minute demo using the guide.
-4. Obtain a successful and failed shared LangSmith trace from mock data.
+4. Review the verified successful and failed shared LangSmith traces below.
 5. Include repository, video, two trace links, diagram/integration page, eight actual results and JSONL file when replying to recruiter. No job offer is implied by this assignment.
 
 
@@ -115,3 +115,10 @@ llama-server -m qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8086 -
 Choose Model = local and Storage = live in Streamlit. The LangChain ChatPromptTemplate/RunnableLambda calls a real local model through llama.cpp with JSON-schema constraints. Pydantic validates the model response. Explicit text/keypad safety signals, source matching and slot validation protect bookings; model uncertainty is routed to a human. The small model's urgency prediction is not authoritative: observable hazard wording controls escalation. Offline rule mode remains a reproducible fallback. The model weights and executable are not included in this Git repo.
 
 Create two LangSmith traces (only mock data) via `python -m repair_agent.publish_traces --model local --share` after configuring a valid key and explicitly approving read-only sharing. The script verifies a real confirmation and deliberate failure, then writes the two links. Never include a key in the repository.
+
+## Verified hosted LangSmith traces
+
+- [Successful run](https://aws.smith.langchain.com/public/e3f902ac-b33b-42d6-b878-e2e6c760158a/r) (actual local model, booking confirmed).
+- [Failed run](https://aws.smith.langchain.com/public/2a843445-d724-402d-a4c2-4a58ddfef9d4/r) (controlled timeout and handoff; schedule unchanged).
+
+Both shared API endpoints returned HTTP 200 without credentials and the success/error outcomes matched. See [trace evidence](docs/trace-status.md).
