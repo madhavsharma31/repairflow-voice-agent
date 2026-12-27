@@ -48,7 +48,7 @@ def main():
         finally:
             if args.db=="live":db.close()
     path=Path(args.out);path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(results,indent=2,ensure_ascii=False,default=str))
+    path.write_text(json.dumps(results,indent=2,ensure_ascii=False,default=str),encoding="utf-8")
     for row in results:print(f"Case {row['case']}: PASS {row['actual']} — {row['reason']}")
     if args.publish_traces:
         from uuid import uuid4

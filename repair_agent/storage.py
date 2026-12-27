@@ -50,7 +50,7 @@ class DatabaseStore:
         data=seed()
         with self.conn.transaction():
             with self.conn.cursor() as c:
-                c.execute(SCHEMA.read_text())
+                c.execute(SCHEMA.read_text(encoding="utf-8"))
                 c.execute("TRUNCATE audit_outbox,call_response,schedule,waiting_list,visit,technician,customer")
                 c.executemany("INSERT INTO customer VALUES (%(customer_id)s,%(name)s,%(contact_allowed)s)",data["customers"])
                 c.executemany("INSERT INTO technician VALUES (%(technician_id)s,%(name)s)",data["technicians"])

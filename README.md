@@ -91,7 +91,7 @@ The CLI prints private successful and failed trace URLs after reading back the r
 - `docs/integration.pdf`: one-page diagram + API/webhook/data/failure handling.
 - `docs/review-guide.md`: how to explain the code and three-minute demo.
 
-**Verified:** The public [GitHub Actions run](https://github.com/madhavsharma31/repairflow-voice-agent/actions/runs/52114042155) passed 20/20 tests, including three real PostgreSQL/MongoDB integration tests, all eight required cases with live services, and the complete ten-call batch. Actual outputs are included in evidence/results-live.json and evidence/day-live.json. Gemini model mode (if using an eligible free key) and hosted LangSmith share links still require account setup/verification. No fake traces or database results are included.
+**Verified:** The public [GitHub Actions run](https://github.com/madhavsharma31/repairflow-voice-agent/actions/runs/52114042155) passed 20/20 tests, including three real PostgreSQL/MongoDB integration tests, all eight required cases with live services, and the complete ten-call batch. Actual outputs are included in evidence/results-live.json and evidence/day-live.json. The same 20 tests and all eight live cases also passed on Windows 11 with Docker Desktop; evidence/results-acer.json records that execution. Gemini model mode (if using an eligible free key) and hosted LangSmith share links still require account setup/verification. No fake traces or database results are included.
 
 ## Submission checklist
 
@@ -100,4 +100,5 @@ The CLI prints private successful and failed trace URLs after reading back the r
 3. Record your own three-minute demo using the guide.
 4. Obtain a successful and failed shared LangSmith trace from mock data.
 5. Include repository, video, two trace links, diagram/integration page, eight actual results and JSONL file when replying to recruiter. No job offer is implied by this assignment.
+
 

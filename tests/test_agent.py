@@ -34,7 +34,7 @@ def test_confirm():
 def test_training_examples():
     import json
     from pathlib import Path
-    for line in Path("data/training_examples.jsonl").read_text().splitlines():
+    for line in Path("data/training_examples.jsonl").read_text(encoding="utf-8").splitlines():
         row=json.loads(line)
         assert extract(row["input"],row["keypad_intent"]).model_dump()==row["output"]
 

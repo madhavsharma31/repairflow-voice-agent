@@ -22,11 +22,11 @@ class LocalClient(Client):
 def main():
     out=Path("evidence");out.mkdir(exist_ok=True)
     def save(name):
-        return lambda r: (out/name).write_text(json.dumps(collect(r),indent=2,ensure_ascii=False,default=str))
+        return lambda r: (out/name).write_text(json.dumps(collect(r),indent=2,ensure_ascii=False,default=str),encoding="utf-8")
     with tracing_context(enabled="local",project_name="shramii-repair-agent",client=LocalClient(api_url="http://127.0.0.1:1",api_key="local-only",auto_batch_tracing=False)):
         demonstrate(CASES[2],"offline",MemoryStore(),langsmith_extra={"on_end":save("langsmith-local-success.json")})
         try: failed_trace(langsmith_extra={"on_end":save("langsmith-local-failure.json")})
         except RuntimeError:pass
     for p in out.glob("langsmith-local-*.json"):
-        r=json.loads(p.read_text());print(p.name,r["name"],"error" if r["error"] else "success",len(r["children"]))
+        r=json.loads(p.read_text(encoding="utf-8"));print(p.name,r["name"],"error" if r["error"] else "success",len(r["children"]))
 if __name__=="__main__":main()

@@ -20,7 +20,7 @@ if __name__=="__main__":
     else:db=MemoryStore()
     result=run_day(db)
     print(json.dumps(result,indent=2))
-    Path(f"evidence/day-{args.db}.json").write_text(json.dumps(result,indent=2))
+    Path(f"evidence/day-{args.db}.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     if args.db=="live":
         print("SQL schedule",json.dumps(db.schedule(),indent=2,default=str))
         print("Mongo human cases",json.dumps(db.human_cases(),indent=2,default=str))
