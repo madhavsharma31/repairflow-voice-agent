@@ -25,3 +25,16 @@ def test_dashboard_clarifies_missing_landmark():
     assert not app.exception
     assert any(m.value == "Confirmed" for m in app.metric)
     assert any("Awaiting review (0)" in item.value for item in app.subheader)
+
+
+def test_dashboard_faq_shows_retrieval_method(monkeypatch):
+    monkeypatch.setenv("REPAIRFLOW_RAG_MODE", "keyword")
+    app = AppTest.from_file("../app.py", default_timeout=30).run()
+    app.text_area[0].set_value("Problem: washer leaking; landmark: blue gate; 14:00")
+    next(t for t in app.text_input if t.label == "FAQ question (optional)").set_value(
+        "What is the initial assessment charge?"
+    )
+    next(b for b in app.button if b.label == "Run agent").click().run()
+    assert not app.exception
+    assert any("Approved FAQ source: inspection" in item.value for item in app.caption)
+    assert any(item.value == "Keyword match" for item in app.caption)

@@ -7,6 +7,7 @@ from repair_agent.storage import MemoryStore, DatabaseStore
 from repair_agent.cases import CASES
 
 from repair_agent.dashboard import dashboard, microphone, playback, clarification_form
+from repair_agent.rag import semantic_enabled
 
 st.set_page_config(page_title="RepairFlow | Dispatch",layout="wide")
 st.title("RepairFlow")
@@ -26,6 +27,7 @@ if st.sidebar.button("Reset mock scenario"):
     else:db.reset()
     st.session_state.pop("last",None);st.session_state.pop("draft",None);st.rerun()
 st.sidebar.warning("Mock customer data only. Live DB reset deletes only this dedicated demo's tables.")
+st.sidebar.caption("FAQ retrieval: local embeddings + keyword fallback" if semantic_enabled() else "FAQ retrieval: keywords (optional local embeddings not enabled)")
 with call:
     selected=st.selectbox("Scenario",["Custom"]+[f"Case {i[0]}: {i[4]}" for i in CASES])
     case=next((i for i in CASES if selected.startswith(f"Case {i[0]}:")),None)
@@ -54,6 +56,11 @@ with call:
                 st.warning("Human follow-up required")
             if last.get("faq_source"):
                 st.caption(f"Approved FAQ source: {last['faq_source']}")
+                evidence = last.get("faq_retrieval", {})
+                if evidence.get("method") == "semantic":
+                    st.caption(f"Semantic match · cosine similarity {evidence['similarity']:.3f} · margin {evidence['margin']:.3f}")
+                elif evidence.get("method") == "keyword":
+                    st.caption("Keyword match")
             if last.get("audit_pending"):st.warning("MongoDB audit pending; committed safely in the PostgreSQL outbox.")
             if last.get("faq_answer"):st.info(last["faq_answer"])
             st.subheader("Structured details");st.json(last.get("details",{}))

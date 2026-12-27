@@ -23,6 +23,7 @@ class State(TypedDict, total=False):
     details: dict[str, Any]
     faq_answer: str | None
     faq_source: str | None
+    faq_retrieval: dict[str, Any]
     reason: str
     outcome: str
     schedule: list[dict]

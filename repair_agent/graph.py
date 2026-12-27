@@ -5,7 +5,7 @@ from langgraph.graph import StateGraph, START, END
 from langsmith import traceable
 from .domain import State,SLOTS,TECHS
 from .extraction import extract,OPTOUT,URGENT
-from .rag import answer
+from .rag import answer_with_evidence
 
 def event(s:State,node:str,**info):
     return list(s.get("audit",[]))+[{"node":node,**info}]
@@ -27,8 +27,8 @@ def after_call(s:State):
 def details(s:State):
     try:
         d=extract(s.get("reply",""),s["call_status"],s.get("model_mode","offline"))
-        fa,source=answer(s["question"]) if s.get("question") else (None,None)
-        return {"details":d.model_dump(),"faq_answer":fa,"faq_source":source,"audit":event(s,"details",extracted=d.model_dump(),faq_source=source)}
+        fa,source,retrieval=answer_with_evidence(s["question"]) if s.get("question") else (None,None,{})
+        return {"details":d.model_dump(),"faq_answer":fa,"faq_source":source,"faq_retrieval":retrieval,"audit":event(s,"details",extracted=d.model_dump(),faq_source=source,faq_retrieval=retrieval)}
     except Exception as exc:
         return {"details":{"intent":"unclear","urgent":False},"reason":"Structured extraction failed; human review required.","human":True,"audit":event(s,"details",error=type(exc).__name__)}
 

@@ -49,3 +49,14 @@ def test_linked_clarification_live(db):
     with pytest.raises(ValueError, match="stale"):
         continue_visit(db, first, problem="Washer not working", landmark="blue gate",
                        preferred_slot="14:00", reviewed=True)
+
+
+def test_faq_evidence_stored_live(db, monkeypatch):
+    monkeypatch.setenv("REPAIRFLOW_RAG_MODE", "keyword")
+    result = db.execute(visit_id="V03", keypad="1",
+                        reply="problem: washer leaking; landmark: blue gate; 14:00",
+                        question="What is the initial assessment charge?")
+    assert result["outcome"] == "confirmed"
+    record = db.logs.find_one({"event_id":result["event_id"]})
+    assert record["faq_source"] == "inspection"
+    assert record["faq_retrieval"]["method"] == "keyword"

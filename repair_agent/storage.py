@@ -43,6 +43,9 @@ def log_document(out):
     if out.get("follow_up_to"):
         doc["follow_up_to"] = out["follow_up_to"]
         doc["reviewed_slot"] = out["reviewed_slot"]
+    if out.get("question"):
+        doc["faq_source"] = out.get("faq_source")
+        doc["faq_retrieval"] = out.get("faq_retrieval", {})
     return doc
 
 class DatabaseStore:

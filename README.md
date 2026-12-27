@@ -7,7 +7,7 @@ A mock-only, bilingual appliance repair-booking simulator for the Shramii AI/ML 
 * Calling agent: keypad 1/2/3, wrong key and no answer; every response is logged.
 * Detail agent: Hindi/English problem, landmark and exact preferred time as a validated Pydantic JSON object. LangChain prompt + Gemini structured output in model mode; transparent deterministic offline fallback for repeatable tests. No model is necessary for scheduling safety.
 * Decision agent: LangGraph nodes share typed state; conditional edges route cancellation, confirmation, rescheduling, unknown answers, opt-out, ambiguous cases, urgent risks and failures. Freed slots use FIFO waiting list. All decisions include a reason.
-* RAG: a curated mock FAQ/price list, indexed as LangChain Document objects, lexical retrieval with source IDs, strict refusal for unknown estimates. No invented repair quote. This is lightweight extractive RAG, not a vector store.
+* RAG: a curated mock FAQ/price list, indexed as LangChain Document objects, optional multilingual local embeddings with an in-memory cosine index and keyword fallback. Only approved FAQ text is returned, with source IDs and conservative refusal for unsupported quotes.
 * PostgreSQL: authoritative customers, visits, technicians, waiting list, call response and schedule; transactional advisory lock and unique (technician, date, slot) constraint. A durable JSONB outbox makes Mongo writes retryable and idempotent.
 * MongoDB: transcripts, extracted JSON and agent decisions with indexed human handoff query.
 * LangSmith: decorated runs, local SDK trace exports and a script to produce real hosted successful/failed traces once a free account/key is configured. Only mock inputs are used.
@@ -147,3 +147,18 @@ On a missing-details result, the Call simulator now shows a clarification form f
 The new MongoDB document links to the previous event using follow_up_to and records the operator-reviewed slot. The earlier record remains unchanged. The Human review tab distinguishes pending handoffs from cases resolved by a linked confirmed/rescheduled retry. Stale follow-ups are rejected under the database transaction lock if the visit already has a newer recorded interaction. This is a guided operator continuation, not a fully autonomous multi-turn telephone conversation.
 
 If a landmark is missing, select Ask for missing details aloud to hear the specific follow-up question using the installed Windows voice. The clarification form is still operator-reviewed and linked to the existing visit; customers are never contacted automatically.
+
+## Optional semantic FAQ retrieval (CPU-only, no paid API)
+
+The default application remains usable with keyword retrieval. To enable real semantic retrieval with English, Hindi and multilingual paraphrases, use the existing voice virtual environment from the updated checkout. ONNX Runtime, NumPy, tokenizers and huggingface_hub must be installed (the voice setup normally includes them):
+
+```powershell
+.\.venv-voice\Scripts\python.exe -m pip install onnxruntime tokenizers numpy huggingface-hub
+.\.venv-voice\Scripts\python.exe -m repair_agent.setup_embeddings
+```
+
+The setup downloads a quantized multilingual E5 ONNX model and tokenizer (about 135 MB total) from https://huggingface.co/Xenova/multilingual-e5-small, verifies their SHA-256 hashes, builds embeddings and runs an actual local inference smoke test. It enables semantic retrieval only when the checked assets and smoke test pass. If already downloaded, use the same module with --verify-only. The files remain in models/e5-small and are not committed. Restart or rerun Streamlit. You can force keyword-only mode with REPAIRFLOW_RAG_MODE=keyword. Use REPAIRFLOW_EMBEDDINGS_DIR for a different local directory.
+
+The retriever indexes question/answer passages and curated paraphrases of the four approved answers. It computes normalized mean-pooled multilingual vectors, ranks by cosine similarity, aggregates by source, and requires both an intent safety gate and minimum similarity/margin before accepting a semantic result. Similarity thresholds are conservative initial settings (0.84 score, 0.025 margin); they are not empirically calibrated across real customer traffic. A separate keyword fallback handles explicit matching queries; unknown quotes, unsupported requests and low-confidence paraphrases remain human handoffs. No new prices or warranty terms are generated. The UI and MongoDB record the retrieval method, approved source ID and semantic score/margin for accepted semantic matches.
+
+Verified locally: keyword retrieval, bilingual paraphrases, scope/refusal rules, ranking and pooling with controlled test vectors. Real ONNX inference requires running the setup above; the download was blocked in the development sandbox. The optional real-model test runs when the assets are available.
