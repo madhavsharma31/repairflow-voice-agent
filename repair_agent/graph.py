@@ -15,7 +15,8 @@ def calling(s:State):
     key=str(s.get("keypad","")).strip()
     response={"1":("confirm","Thanks for confirming tomorrow’s visit."),"2":("cancel","Your cancellation request is recorded."),"3":("reschedule","Let's find another slot.")}.get(key,("no_answer","No answer; appointment held for follow-up.") if key in ("","no_answer") else ("wrong_key","Invalid key. Please choose 1, 2 or 3."))
     status,msg=response
-    return {"call_status":status,"message":msg,"audit":event(s,"calling",keypad=key,status=status,prompt="Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.")}
+    context = {"follow_up_to": s["follow_up_to"], "reviewed_slot": s.get("reviewed_slot")} if s.get("follow_up_to") else {}
+    return {"call_status":status,"message":msg,"audit":event(s,"calling",keypad=key,status=status,prompt="Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",**context)}
 
 def after_call(s:State):
     # Free-text escalation must work even when the original key is invalid or cancel.
@@ -55,6 +56,8 @@ def decision(s:State):
     if s["call_status"] in ("wrong_key","no_answer"):
         return output(s["call_status"],"No valid confirmation; keep original slot and queue a follow-up.",True)
     if target is None:return output("unknown_visit","No booked slot exists for this visit.",True)
+    if s.get("follow_up_to") and intent == "cancel":
+        return output("ambiguous_handoff","Cancellation in a clarification requires a separate, explicit review.",True)
     if intent=="cancel":
         schedule.remove(target)
         if waiting:
@@ -68,6 +71,8 @@ def decision(s:State):
         return output("missing_details","Problem, landmark or exact preferred time is missing; human clarification required.",True)
     desired=d["preferred_slot"]
     if desired not in SLOTS: return output("ambiguous_handoff","Preferred time is not a valid slot.",True)
+    if s.get("follow_up_to") and desired != s.get("reviewed_slot"):
+        return output("ambiguous_handoff","Extracted time conflicts with the reviewed slot; keep the original booking.",True)
     if desired==target["slot"]:return output("confirmed","Customer confirmed original booked slot and provided complete details.")
     occupied={(x["technician_id"],x["slot"]) for x in schedule if x["visit_date"]==date and x["visit_id"]!=visit}
     available=next((t for t in TECHS if (t,desired) not in occupied),None)
@@ -90,5 +95,5 @@ builder.add_edge("human_handoff",END)
 graph=builder.compile()
 
 @traceable(name="repair-visit-agent",run_type="chain")
-def run_visit(*,visit_id,keypad,reply="",question="",schedule,waiting,visit_date,model_mode="offline"):
-    return graph.invoke({"visit_id":visit_id,"keypad":keypad,"reply":reply,"question":question,"schedule":deepcopy(schedule),"waiting":deepcopy(waiting),"visit_date":visit_date,"audit":[],"event_id":str(uuid4()),"model_mode":model_mode})
+def run_visit(*,visit_id,keypad,reply="",question="",schedule,waiting,visit_date,model_mode="offline",follow_up_to=None,reviewed_slot=None):
+    return graph.invoke({"visit_id":visit_id,"keypad":keypad,"reply":reply,"question":question,"schedule":deepcopy(schedule),"waiting":deepcopy(waiting),"visit_date":visit_date,"audit":[],"event_id":str(uuid4()),"model_mode":model_mode,"follow_up_to":follow_up_to,"reviewed_slot":reviewed_slot})

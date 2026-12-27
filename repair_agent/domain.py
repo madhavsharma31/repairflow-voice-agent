@@ -30,6 +30,8 @@ class State(TypedDict, total=False):
     audit: list[dict]
     human: bool
     event_id: str
+    follow_up_to: str | None
+    reviewed_slot: str | None
     visit_date: str
     model_mode: str
 

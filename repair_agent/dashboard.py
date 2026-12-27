@@ -3,6 +3,7 @@ from pathlib import Path
 import streamlit as st
 from .domain import TECHS, SLOTS
 from .voice import speak, transcribe
+from .clarification import can_clarify, clarification_prompt, continue_visit, resolved_handoff_ids
 
 
 @st.cache_resource
@@ -30,14 +31,50 @@ def microphone():
 
 
 def playback(last):
-    if st.button("Read decision aloud"):
+    prompt = clarification_prompt(last)
+    if st.button("Ask for missing details aloud" if prompt else "Read decision aloud"):
         try:
-            st.session_state.spoken = (last["event_id"], speak(last["reason"]))
+            st.session_state.spoken = (last["event_id"], speak(prompt or last["reason"]))
         except Exception:
             st.warning("Playback requires Windows with a speech voice installed.")
     spoken = st.session_state.get("spoken")
     if spoken and spoken[0] == last["event_id"]:
         st.audio(spoken[1], format="audio/wav", autoplay=True)
+
+
+def clarification_form(db, last):
+    if not can_clarify(last):
+        return
+    details = last["details"]
+    missing = [label for field, label in
+               (("problem", "repair problem"), ("landmark", "landmark"), ("preferred_slot", "preferred time"))
+               if not details.get(field)]
+    with st.container(border=True):
+        st.subheader(f"Clarify with customer · {last['visit_id']}")
+        st.info(clarification_prompt(last) or ("Missing: " + ", ".join(missing)))
+        st.caption("Please verify all details before retrying.")
+        with st.form(f"clarify_{last['event_id']}"):
+            problem = st.text_input("Repair problem", value=details.get("problem") or "")
+            landmark = st.text_input("Address landmark", value=details.get("landmark") or "")
+            slots = [None, *SLOTS]
+            known_slot = details.get("preferred_slot")
+            slot = st.selectbox("Exact preferred slot", slots,
+                                index=slots.index(known_slot) if known_slot in SLOTS else 0,
+                                format_func=lambda value: value or "Choose a time")
+            reviewed = st.checkbox("Customer has verified these details")
+            retry = st.form_submit_button("Retry booking with clarified details", type="primary")
+        if retry:
+            try:
+                st.session_state.last = continue_visit(
+                    db, last, problem=problem, landmark=landmark,
+                    preferred_slot=slot, reviewed=reviewed,
+                )
+            except ValueError as exc:
+                st.warning(str(exc))
+            except Exception:
+                st.error("Retry failed. Check service availability and review the booking.")
+            else:
+                st.rerun()
 
 
 def dashboard(db, storage, metrics, calendar, review):
@@ -84,12 +121,19 @@ def dashboard(db, storage, metrics, calendar, review):
             else:
                 st.caption("No customers waiting.")
     try:
-        items = list(db.documents.find({"sent_to_human":True},{"_id":0})) if storage=="mock" else db.human_cases()
+        logs = db.documents if storage == "mock" else db.logs
+        items = list(logs.find({"sent_to_human":True},{"_id":0}))
+        successful = logs.find({"follow_up_to": {"$exists": True},
+                                "outcome": {"$in": ["confirmed", "rescheduled"]}},
+                               {"_id":0, "follow_up_to":1})
+        resolved = resolved_handoff_ids(items, successful)
     except Exception:
         review.warning("Handoff history unavailable. Check MongoDB.")
         return
-    review.subheader(f"Recorded handoffs ({len(items)})")
+    review.subheader(f"Awaiting review ({len(items) - len(resolved)})")
+    review.caption(f"Clarified successfully: {len(resolved)}. Original records remain in the audit history.")
     for item in items:
-        with review.expander(item["visit_id"] + " / " + item["outcome"].replace("_"," ")):
+        status = "Clarified" if item["event_id"] in resolved else "Pending"
+        with review.expander(f"{status} · {item['visit_id']} / {item['outcome'].replace('_', ' ')}"):
             st.write(item["reason"])
             st.json(item)

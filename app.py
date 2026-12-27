@@ -6,7 +6,7 @@ import mongomock
 from repair_agent.storage import MemoryStore, DatabaseStore
 from repair_agent.cases import CASES
 
-from repair_agent.dashboard import dashboard, microphone, playback
+from repair_agent.dashboard import dashboard, microphone, playback, clarification_form
 
 st.set_page_config(page_title="RepairFlow | Dispatch",layout="wide")
 st.title("RepairFlow")
@@ -60,6 +60,7 @@ with call:
         with right:
             st.subheader("Voice response"); playback(last)
             trace.json(last["audit"])
+        clarification_form(db, last)
     else:
         trace.info("Run the agent to inspect its steps.")
 dashboard(db, storage, metrics, calendar, review)

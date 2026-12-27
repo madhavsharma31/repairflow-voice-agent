@@ -139,3 +139,11 @@ Restart Streamlit from the repository root. Alternatively set REPAIRFLOW_WHISPER
 ### Windows voice quick start
 
 From the checkout root, run `./setup-voice.ps1` in PowerShell with the Python 3.12 launcher available. This installs dependencies in a separate .venv-voice directory, downloads multilingual Whisper base, tests a synthetic English sentence using the Windows voice, then starts Streamlit on loopback port 8502. It uses the same project configuration as the original simulator. Keep storage on mock during testing. The synthetic test does not exercise the microphone or Hindi recognition. In Custom, record a fictional reply in each language and review the text before submission.
+
+## Guided clarification workflow
+
+On a missing-details result, the Call simulator now shows a clarification form for the same visit. Review the extracted repair problem, supply the missing landmark or exact slot, confirm the customer has verified all three fields, and select Retry booking with clarified details. This submits an additional simulated interaction through the same graph and database safeguards; it does not invent missing information or automatically edit the appointment. Only missing-details results from confirmation/rescheduling are eligible. Urgent, opt-out, uncertain cancellation and other handoffs still require review.
+
+The new MongoDB document links to the previous event using follow_up_to and records the operator-reviewed slot. The earlier record remains unchanged. The Human review tab distinguishes pending handoffs from cases resolved by a linked confirmed/rescheduled retry. Stale follow-ups are rejected under the database transaction lock if the visit already has a newer recorded interaction. This is a guided operator continuation, not a fully autonomous multi-turn telephone conversation.
+
+If a landmark is missing, select Ask for missing details aloud to hear the specific follow-up question using the installed Windows voice. The clarification form is still operator-reviewed and linked to the existing visit; customers are never contacted automatically.

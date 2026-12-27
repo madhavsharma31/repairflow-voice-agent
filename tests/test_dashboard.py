@@ -9,3 +9,19 @@ def test_dashboard_cancel():
     assert not app.exception
     assert app.metric[3].value=="3"
     assert any("WC11" in item.value for item in app.info)
+
+
+def test_dashboard_clarifies_missing_landmark():
+    app = AppTest.from_file("../app.py", default_timeout=30).run()
+    app.text_area[0].set_value("My washing machine is not working at 2 p.m.")
+    next(b for b in app.button if b.label == "Run agent").click().run()
+    assert not app.exception
+    assert any(m.value == "Missing Details" for m in app.metric)
+    assert any(b.label == "Ask for missing details aloud" for b in app.button)
+    next(t for t in app.text_input if t.label == "Repair problem").set_value("Washer not working")
+    next(t for t in app.text_input if t.label == "Address landmark").set_value("Blue gate")
+    next(c for c in app.checkbox if c.label == "Customer has verified these details").check()
+    next(b for b in app.button if b.label == "Retry booking with clarified details").click().run()
+    assert not app.exception
+    assert any(m.value == "Confirmed" for m in app.metric)
+    assert any("Awaiting review (0)" in item.value for item in app.subheader)
