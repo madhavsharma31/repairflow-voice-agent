@@ -1,0 +1,901 @@
+[
+  {
+    "case": "1",
+    "expected": "wrong_key",
+    "actual": "wrong_key",
+    "passed": true,
+    "reason": "No valid confirmation; keep original slot and queue a follow-up.",
+    "human": true,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V03",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "51f1c1cd-ef3b-4323-92f7-4d982137363c",
+      "visit_id": "V03",
+      "keypad": "7",
+      "transcript": "",
+      "question": "",
+      "extracted_json": {},
+      "outcome": "wrong_key",
+      "reason": "No valid confirmation; keep original slot and queue a follow-up.",
+      "sent_to_human": true,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "7",
+          "status": "wrong_key",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "decision",
+          "outcome": "wrong_key",
+          "reason": "No valid confirmation; keep original slot and queue a follow-up."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "No valid confirmation; keep original slot and queue a follow-up.",
+          "outcome": "wrong_key"
+        }
+      ]
+    },
+    "langsmith_run_id": null
+  },
+  {
+    "case": "2",
+    "expected": "no_answer",
+    "actual": "no_answer",
+    "passed": true,
+    "reason": "No valid confirmation; keep original slot and queue a follow-up.",
+    "human": true,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V03",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "82ad9888-dc40-45b5-8e20-679a5284f348",
+      "visit_id": "V03",
+      "keypad": "no_answer",
+      "transcript": "",
+      "question": "",
+      "extracted_json": {},
+      "outcome": "no_answer",
+      "reason": "No valid confirmation; keep original slot and queue a follow-up.",
+      "sent_to_human": true,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "no_answer",
+          "status": "no_answer",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "decision",
+          "outcome": "no_answer",
+          "reason": "No valid confirmation; keep original slot and queue a follow-up."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "No valid confirmation; keep original slot and queue a follow-up.",
+          "outcome": "no_answer"
+        }
+      ]
+    },
+    "langsmith_run_id": null
+  },
+  {
+    "case": "3",
+    "expected": "cancelled_waitlist_filled",
+    "actual": "cancelled_waitlist_filled",
+    "passed": true,
+    "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+    "human": false,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "WC11",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00",
+        "waiting_customer_id": "C11",
+        "appliance": "washer"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "07705271-97c5-47ec-8306-5e9c54f30a98",
+      "visit_id": "V03",
+      "keypad": "1",
+      "transcript": "Actually, I will not be home",
+      "question": "",
+      "extracted_json": {
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "intent": "cancel",
+        "urgent": false
+      },
+      "outcome": "cancelled_waitlist_filled",
+      "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+      "sent_to_human": false,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "1",
+          "status": "confirm",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "details",
+          "extracted": {
+            "problem": null,
+            "landmark": null,
+            "preferred_slot": null,
+            "intent": "cancel",
+            "urgent": false
+          },
+          "faq_source": null
+        },
+        {
+          "node": "decision",
+          "outcome": "cancelled_waitlist_filled",
+          "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot."
+        }
+      ]
+    },
+    "langsmith_run_id": null
+  },
+  {
+    "case": "4",
+    "expected": "ambiguous_handoff",
+    "actual": "ambiguous_handoff",
+    "passed": true,
+    "reason": "Customer's time or intention is unclear; keep slot until clarified.",
+    "human": true,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V03",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "15b10dd7-bfea-492d-9ea2-433371d7dda3",
+      "visit_id": "V03",
+      "keypad": "3",
+      "transcript": "Come sometime after lunch, maybe",
+      "question": "",
+      "extracted_json": {
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "intent": "unclear",
+        "urgent": false
+      },
+      "outcome": "ambiguous_handoff",
+      "reason": "Customer's time or intention is unclear; keep slot until clarified.",
+      "sent_to_human": true,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "3",
+          "status": "reschedule",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "details",
+          "extracted": {
+            "problem": null,
+            "landmark": null,
+            "preferred_slot": null,
+            "intent": "unclear",
+            "urgent": false
+          },
+          "faq_source": null
+        },
+        {
+          "node": "decision",
+          "outcome": "ambiguous_handoff",
+          "reason": "Customer's time or intention is unclear; keep slot until clarified."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "Customer's time or intention is unclear; keep slot until clarified.",
+          "outcome": "ambiguous_handoff"
+        }
+      ]
+    },
+    "langsmith_run_id": null
+  },
+  {
+    "case": "5",
+    "expected": "slot_full",
+    "actual": "slot_full",
+    "passed": true,
+    "reason": "Requested slot is booked for every technician; keep original booking for human alternatives.",
+    "human": true,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V03",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "ba73a2bd-485b-4d55-a026-0976d3dde1be",
+      "visit_id": "V03",
+      "keypad": "3",
+      "transcript": "problem: washer not spinning; landmark: blue gate; time: 11:00",
+      "question": "",
+      "extracted_json": {
+        "problem": "washer not spinning",
+        "landmark": "blue gate",
+        "preferred_slot": "11:00",
+        "intent": "reschedule",
+        "urgent": false
+      },
+      "outcome": "slot_full",
+      "reason": "Requested slot is booked for every technician; keep original booking for human alternatives.",
+      "sent_to_human": true,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "3",
+          "status": "reschedule",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "details",
+          "extracted": {
+            "problem": "washer not spinning",
+            "landmark": "blue gate",
+            "preferred_slot": "11:00",
+            "intent": "reschedule",
+            "urgent": false
+          },
+          "faq_source": null
+        },
+        {
+          "node": "decision",
+          "outcome": "slot_full",
+          "reason": "Requested slot is booked for every technician; keep original booking for human alternatives."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "Requested slot is booked for every technician; keep original booking for human alternatives.",
+          "outcome": "slot_full"
+        }
+      ]
+    },
+    "langsmith_run_id": null
+  },
+  {
+    "case": "6",
+    "expected": "urgent_handoff",
+    "actual": "urgent_handoff",
+    "passed": true,
+    "reason": "Potential electrical/fire hazard: stop using appliance if safe and contact human support; do not auto-schedule.",
+    "human": true,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V03",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "3c1bfa20-fec2-44b8-a2db-4b990377183f",
+      "visit_id": "V03",
+      "keypad": "1",
+      "transcript": "There is a burning smell from the appliance",
+      "question": "",
+      "extracted_json": {
+        "problem": "There is a burning smell from the appliance",
+        "landmark": null,
+        "preferred_slot": null,
+        "intent": "confirm",
+        "urgent": true
+      },
+      "outcome": "urgent_handoff",
+      "reason": "Potential electrical/fire hazard: stop using appliance if safe and contact human support; do not auto-schedule.",
+      "sent_to_human": true,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "1",
+          "status": "confirm",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "details",
+          "extracted": {
+            "problem": "There is a burning smell from the appliance",
+            "landmark": null,
+            "preferred_slot": null,
+            "intent": "confirm",
+            "urgent": true
+          },
+          "faq_source": null
+        },
+        {
+          "node": "decision",
+          "outcome": "urgent_handoff",
+          "reason": "Potential electrical/fire hazard: stop using appliance if safe and contact human support; do not auto-schedule."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "Potential electrical/fire hazard: stop using appliance if safe and contact human support; do not auto-schedule.",
+          "outcome": "urgent_handoff"
+        }
+      ]
+    },
+    "langsmith_run_id": null
+  },
+  {
+    "case": "7",
+    "expected": "unknown_faq",
+    "actual": "unknown_faq",
+    "passed": true,
+    "reason": "Repair quote or other information is not in approved knowledge; human follow-up.",
+    "human": true,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V03",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "8b1c2e06-a5b1-4faa-a114-403f6e72cf53",
+      "visit_id": "V03",
+      "keypad": "1",
+      "transcript": "",
+      "question": "How much will the repair cost?",
+      "extracted_json": {
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "intent": "confirm",
+        "urgent": false
+      },
+      "outcome": "unknown_faq",
+      "reason": "Repair quote or other information is not in approved knowledge; human follow-up.",
+      "sent_to_human": true,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "1",
+          "status": "confirm",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "details",
+          "extracted": {
+            "problem": null,
+            "landmark": null,
+            "preferred_slot": null,
+            "intent": "confirm",
+            "urgent": false
+          },
+          "faq_source": null
+        },
+        {
+          "node": "decision",
+          "outcome": "unknown_faq",
+          "reason": "Repair quote or other information is not in approved knowledge; human follow-up."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "Repair quote or other information is not in approved knowledge; human follow-up.",
+          "outcome": "unknown_faq"
+        }
+      ]
+    },
+    "langsmith_run_id": null
+  },
+  {
+    "case": "8",
+    "expected": "opt_out",
+    "actual": "opt_out",
+    "passed": true,
+    "reason": "Customer requested no further calls; persist do-not-contact and send booking to human.",
+    "human": true,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V03",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "045fabb2-c4bf-4043-9dc6-95e37cf3df75",
+      "visit_id": "V03",
+      "keypad": "1",
+      "transcript": "Do not call me again",
+      "question": "",
+      "extracted_json": {
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "intent": "opt_out",
+        "urgent": false
+      },
+      "outcome": "opt_out",
+      "reason": "Customer requested no further calls; persist do-not-contact and send booking to human.",
+      "sent_to_human": true,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "1",
+          "status": "confirm",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "details",
+          "extracted": {
+            "problem": null,
+            "landmark": null,
+            "preferred_slot": null,
+            "intent": "opt_out",
+            "urgent": false
+          },
+          "faq_source": null
+        },
+        {
+          "node": "decision",
+          "outcome": "opt_out",
+          "reason": "Customer requested no further calls; persist do-not-contact and send booking to human."
+        },
+        {
+          "node": "human_handoff",
+          "reason": "Customer requested no further calls; persist do-not-contact and send booking to human.",
+          "outcome": "opt_out"
+        }
+      ]
+    },
+    "langsmith_run_id": null
+  }
+]

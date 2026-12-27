@@ -1,0 +1,102 @@
+# RepairFlow — Voice AI Agent
+
+A mock-only, bilingual appliance repair-booking simulator for the Shramii AI/ML internship assignment. The text simulation is the intended demo: **no real calls, customer data, paid telephony or payments**.
+
+## What works
+
+* Calling agent: keypad 1/2/3, wrong key and no answer; every response is logged.
+* Detail agent: Hindi/English problem, landmark and exact preferred time as a validated Pydantic JSON object. LangChain prompt + Gemini structured output in model mode; transparent deterministic offline fallback for repeatable tests. No model is necessary for scheduling safety.
+* Decision agent: LangGraph nodes share typed state; conditional edges route cancellation, confirmation, rescheduling, unknown answers, opt-out, ambiguous cases, urgent risks and failures. Freed slots use FIFO waiting list. All decisions include a reason.
+* RAG: a curated mock FAQ/price list, indexed as LangChain Document objects, lexical retrieval with source IDs, strict refusal for unknown estimates. No invented repair quote. This is lightweight extractive RAG, not a vector store.
+* PostgreSQL: authoritative customers, visits, technicians, waiting list, call response and schedule; transactional advisory lock and unique (technician, date, slot) constraint. A durable JSONB outbox makes Mongo writes retryable and idempotent.
+* MongoDB: transcripts, extracted JSON and agent decisions with indexed human handoff query.
+* LangSmith: decorated runs, local SDK trace exports and a script to produce real hosted successful/failed traces once a free account/key is configured. Only mock inputs are used.
+
+## Run locally (Windows PowerShell)
+
+Install Python 3.12 and Docker Desktop. Open the folder in a terminal.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m repair_agent.demo --db mock
+.\.venv\Scripts\python.exe -m repair_agent.batch --db mock
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+On macOS/Linux use `source .venv/bin/activate` and `python` and copy `.env.example` using `cp`. In the browser, choose a scenario, press Run agent, view outcome, state and schedule. Reset between independent test cases.
+
+## Real databases
+
+Start the containers from this repository only (ports 5433 and 27018 bound to localhost). The containers use dedicated named demo volumes. Do not point this at a production database.
+
+```powershell
+docker compose -p repairflow up -d
+docker compose -p repairflow ps
+.\.venv\Scripts\python.exe -m repair_agent.demo --db live --out evidence/results-live.json
+.\.venv\Scripts\python.exe -m repair_agent.batch --db live
+$env:RUN_LIVE_DB_TESTS="1"
+.\.venv\Scripts\python.exe -m pytest -q
+Remove-Item Env:RUN_LIVE_DB_TESTS
+```
+
+The demo command resets the dedicated mock tables/collection for each independent case. The batch command resets once, calls all ten mock visits, and then prints the final schedule and human-handoff document query. In the Streamlit app choose Storage=live and Reset mock scenario once before use.
+
+### PostgreSQL scheduling query
+
+```sql
+SELECT s.technician_id, s.slot, s.visit_id, v.customer_id, v.status
+FROM schedule s JOIN visit v USING(visit_id)
+WHERE s.visit_date = CURRENT_DATE + 1
+ORDER BY s.technician_id, s.slot;
+```
+
+Use `docker compose -p repairflow exec postgres psql -U repair -d repair` for interactive SQL. The schema is in `data/schema.sql`.
+
+Relational data belongs in PostgreSQL because foreign keys protect referential integrity, transactions keep appointment and wait-list changes atomic, and the unique slot constraint independently prevents double booking. The advisory lock serializes the demo's scheduling changes; production should lock only relevant rows and slots, infer outside the transaction and revalidate before committing.
+
+### MongoDB human queue query
+
+```javascript
+db.calls.find({sent_to_human:true}, {_id:0, event_id:1, visit_id:1, outcome:1, reason:1})
+```
+
+Open `docker compose -p repairflow exec mongo mongosh repair_agent` to query. Call transcripts and extracted fields can evolve and are naturally hierarchical, so MongoDB stores complete JSON documents. Unique event_id and an outbox handle retries. If Mongo is down, the authoritative schedule still commits with an outbox row; call `DatabaseStore.flush_outbox()` after recovery. A production worker would retry with bounded backoff and alert on age.
+
+## LangChain model + LangSmith
+
+The default is **offline mock mode**, which uses LangChain RunnableLambda and rule-based bilingual extraction, and does not claim to call a remote LLM. To exercise the actual LangChain model chain, set a free, eligible Google API key and choose an available structured-output Gemini model in `.env`, then run:
+
+```powershell
+.\.venv\Scripts\python.exe -m repair_agent.demo --model gemini --db live --out evidence/results-live-model.json
+```
+
+Never commit keys. Do not enable billing or use a paid model for this demo. If model access is unavailable, keep offline mode; distinguish it explicitly in the demo. Safety overrides (urgent, cancellation, opt-out and ambiguity) are deterministic. The routing and storage are identical.
+
+For real hosted traces, sign into [LangSmith](https://smith.langchain.com/), choose the free Developer plan, create a personal API key, and enter it in local `.env` (never send it in chat). Set `LANGSMITH_TRACING=true` and `LANGSMITH_PROJECT=shramii-repair-agent`. Run:
+```powershell
+.\.venv\Scripts\python.exe -m repair_agent.demo --db live --publish-traces
+```
+The CLI prints private successful and failed trace URLs after reading back the runs. The failure deliberately injects a model timeout, verifies human handoff and unchanged schedule, then raises a controlled error. In LangSmith inspect both traces and use Share to create recruiter-readable URLs **only for the mock-data traces**. Prefer read-only shares; confirm the sharing before publishing. Local trace files in evidence were generated through the LangSmith SDK and show the run tree, but they are not hosted share links. Their IDs are not public URLs.
+
+## Verification and evidence
+
+`pytest` runs eight required cases plus bilingual examples, known/unknown FAQ, confirmed/rescheduled booking, no double-booking, timeout fallback, opt-out and ten-call batch. `tests/test_live_db.py` is opt-in; requires containers. Evidence:
+- `evidence/results.json`: actual eight case results, state, decisions and documents from offline engine + Mongo mock.
+- `evidence/day-mock.json`: actual full-day batch, updated schedule, remaining waiting list.
+- `evidence/langsmith-local-success.json` and `evidence/langsmith-local-failure.json`: actual SDK-local traces, not hosted.
+- `data/training_examples.jsonl`: ten Hindi/English structured examples; no fine-tuning performed.
+- `docs/integration.pdf`: one-page diagram + API/webhook/data/failure handling.
+- `docs/review-guide.md`: how to explain the code and three-minute demo.
+
+**Verification boundaries:** Offline workflow and required cases tested; cloud computer prevented database socket startup. Real PostgreSQL/MongoDB tests, Gemini call if using a free eligible key, and LangSmith hosted/share links remain to be verified on the laptop. No fake hosted traces or database query results are included.
+
+## Submission checklist
+
+1. Review source and run live tests.
+2. Publish repository to GitHub with no keys, real data, logs containing secrets or virtual environment.
+3. Record your own three-minute demo using the guide.
+4. Obtain a successful and failed shared LangSmith trace from mock data.
+5. Include repository, video, two trace links, diagram/integration page, eight actual results and JSONL file when replying to recruiter. No job offer is implied by this assignment.

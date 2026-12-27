@@ -1,0 +1,48 @@
+name: RepairFlow verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: repair
+          POSTGRES_USER: repair
+          POSTGRES_PASSWORD: repair_local
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U repair -d repair"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+      mongo:
+        image: mongo:7
+        ports: ["27018:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\").ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      POSTGRES_DSN: postgresql://repair:repair_local@localhost:5433/repair
+      MONGO_URI: mongodb://localhost:27018
+      RUN_LIVE_DB_TESTS: "1"
+      LANGSMITH_TRACING: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m repair_agent.demo --db live --out evidence/results-live.json
+      - run: python -m repair_agent.batch --db live
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-test-evidence
+          path: |
+            evidence/results-live.json
+            evidence/day-live.json

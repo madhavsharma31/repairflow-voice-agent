@@ -1,0 +1,1895 @@
+{
+  "id": "01a2b78d-01da-7b63-8ecb-bdf30af40903",
+  "name": "assignment-case",
+  "run_type": "chain",
+  "start_time": "2026-12-27 12:50:01.306060+00:00",
+  "end_time": "2026-12-27 12:50:01.412178+00:00",
+  "error": null,
+  "inputs": {
+    "case": [
+      "3",
+      "1",
+      "Actually, I will not be home",
+      "",
+      "cancelled_waitlist_filled"
+    ],
+    "mode": "offline",
+    "db": "<repair_agent.storage.MemoryStore object at 0x7f2d25e032c0>"
+  },
+  "outputs": {
+    "case": "3",
+    "expected": "cancelled_waitlist_filled",
+    "actual": "cancelled_waitlist_filled",
+    "passed": true,
+    "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+    "human": false,
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "WC11",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00",
+        "waiting_customer_id": "C11",
+        "appliance": "washer"
+      }
+    ],
+    "mongo_document": {
+      "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+      "visit_id": "V03",
+      "keypad": "1",
+      "transcript": "Actually, I will not be home",
+      "question": "",
+      "extracted_json": {
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "intent": "cancel",
+        "urgent": false
+      },
+      "outcome": "cancelled_waitlist_filled",
+      "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+      "sent_to_human": false,
+      "trace": [
+        {
+          "node": "calling",
+          "keypad": "1",
+          "status": "confirm",
+          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "node": "details",
+          "extracted": {
+            "problem": null,
+            "landmark": null,
+            "preferred_slot": null,
+            "intent": "cancel",
+            "urgent": false
+          },
+          "faq_source": null
+        },
+        {
+          "node": "decision",
+          "outcome": "cancelled_waitlist_filled",
+          "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot."
+        }
+      ]
+    },
+    "langsmith_run_id": "01a2b78d-01da-7b63-8ecb-bdf30af40903"
+  },
+  "children": [
+    {
+      "id": "01a2b78d-01da-7e8f-91c4-59f43a840360",
+      "name": "repair-visit-agent",
+      "run_type": "chain",
+      "start_time": "2026-12-27 12:50:01.306551+00:00",
+      "end_time": "2026-12-27 12:50:01.410244+00:00",
+      "error": null,
+      "inputs": {
+        "visit_id": "V03",
+        "keypad": "1",
+        "reply": "Actually, I will not be home",
+        "question": "",
+        "schedule": [
+          {
+            "visit_id": "V01",
+            "technician_id": "T1",
+            "visit_date": "2026-12-28",
+            "slot": "09:00"
+          },
+          {
+            "visit_id": "V02",
+            "technician_id": "T1",
+            "visit_date": "2026-12-28",
+            "slot": "11:00"
+          },
+          {
+            "visit_id": "V03",
+            "technician_id": "T1",
+            "visit_date": "2026-12-28",
+            "slot": "14:00"
+          },
+          {
+            "visit_id": "V04",
+            "technician_id": "T1",
+            "visit_date": "2026-12-28",
+            "slot": "16:00"
+          },
+          {
+            "visit_id": "V05",
+            "technician_id": "T2",
+            "visit_date": "2026-12-28",
+            "slot": "09:00"
+          },
+          {
+            "visit_id": "V06",
+            "technician_id": "T2",
+            "visit_date": "2026-12-28",
+            "slot": "11:00"
+          },
+          {
+            "visit_id": "V07",
+            "technician_id": "T2",
+            "visit_date": "2026-12-28",
+            "slot": "14:00"
+          },
+          {
+            "visit_id": "V08",
+            "technician_id": "T2",
+            "visit_date": "2026-12-28",
+            "slot": "16:00"
+          },
+          {
+            "visit_id": "V09",
+            "technician_id": "T3",
+            "visit_date": "2026-12-28",
+            "slot": "09:00"
+          },
+          {
+            "visit_id": "V10",
+            "technician_id": "T3",
+            "visit_date": "2026-12-28",
+            "slot": "11:00"
+          }
+        ],
+        "waiting": [
+          {
+            "customer_id": "C11",
+            "position": 1,
+            "appliance": "washer"
+          },
+          {
+            "customer_id": "C12",
+            "position": 2,
+            "appliance": "washer"
+          },
+          {
+            "customer_id": "C13",
+            "position": 3,
+            "appliance": "washer"
+          },
+          {
+            "customer_id": "C14",
+            "position": 4,
+            "appliance": "washer"
+          }
+        ],
+        "visit_date": "2026-12-28",
+        "model_mode": "offline"
+      },
+      "outputs": {
+        "visit_id": "V03",
+        "keypad": "1",
+        "reply": "Actually, I will not be home",
+        "question": "",
+        "call_status": "confirm",
+        "message": "Thanks for confirming tomorrow’s visit.",
+        "details": {
+          "problem": null,
+          "landmark": null,
+          "preferred_slot": null,
+          "intent": "cancel",
+          "urgent": false
+        },
+        "faq_answer": null,
+        "faq_source": null,
+        "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+        "outcome": "cancelled_waitlist_filled",
+        "schedule": [
+          {
+            "visit_id": "V01",
+            "technician_id": "T1",
+            "visit_date": "2026-12-28",
+            "slot": "09:00"
+          },
+          {
+            "visit_id": "V02",
+            "technician_id": "T1",
+            "visit_date": "2026-12-28",
+            "slot": "11:00"
+          },
+          {
+            "visit_id": "V04",
+            "technician_id": "T1",
+            "visit_date": "2026-12-28",
+            "slot": "16:00"
+          },
+          {
+            "visit_id": "V05",
+            "technician_id": "T2",
+            "visit_date": "2026-12-28",
+            "slot": "09:00"
+          },
+          {
+            "visit_id": "V06",
+            "technician_id": "T2",
+            "visit_date": "2026-12-28",
+            "slot": "11:00"
+          },
+          {
+            "visit_id": "V07",
+            "technician_id": "T2",
+            "visit_date": "2026-12-28",
+            "slot": "14:00"
+          },
+          {
+            "visit_id": "V08",
+            "technician_id": "T2",
+            "visit_date": "2026-12-28",
+            "slot": "16:00"
+          },
+          {
+            "visit_id": "V09",
+            "technician_id": "T3",
+            "visit_date": "2026-12-28",
+            "slot": "09:00"
+          },
+          {
+            "visit_id": "V10",
+            "technician_id": "T3",
+            "visit_date": "2026-12-28",
+            "slot": "11:00"
+          },
+          {
+            "visit_id": "WC11",
+            "technician_id": "T1",
+            "visit_date": "2026-12-28",
+            "slot": "14:00",
+            "waiting_customer_id": "C11",
+            "appliance": "washer"
+          }
+        ],
+        "waiting": [
+          {
+            "customer_id": "C12",
+            "position": 2,
+            "appliance": "washer"
+          },
+          {
+            "customer_id": "C13",
+            "position": 3,
+            "appliance": "washer"
+          },
+          {
+            "customer_id": "C14",
+            "position": 4,
+            "appliance": "washer"
+          }
+        ],
+        "audit": [
+          {
+            "node": "calling",
+            "keypad": "1",
+            "status": "confirm",
+            "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+          },
+          {
+            "node": "details",
+            "extracted": {
+              "problem": null,
+              "landmark": null,
+              "preferred_slot": null,
+              "intent": "cancel",
+              "urgent": false
+            },
+            "faq_source": null
+          },
+          {
+            "node": "decision",
+            "outcome": "cancelled_waitlist_filled",
+            "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot."
+          }
+        ],
+        "human": false,
+        "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+        "visit_date": "2026-12-28",
+        "model_mode": "offline"
+      },
+      "children": [
+        {
+          "id": "01a2b78d-01e4-71a3-901a-f6b2f8f489f8",
+          "name": "LangGraph",
+          "run_type": "chain",
+          "start_time": "2026-12-27 12:50:01.317080+00:00",
+          "end_time": "2026-12-27 12:50:01.410155+00:00",
+          "error": null,
+          "inputs": {
+            "visit_id": "V03",
+            "keypad": "1",
+            "reply": "Actually, I will not be home",
+            "question": "",
+            "schedule": [
+              {
+                "visit_id": "V01",
+                "technician_id": "T1",
+                "visit_date": "2026-12-28",
+                "slot": "09:00"
+              },
+              {
+                "visit_id": "V02",
+                "technician_id": "T1",
+                "visit_date": "2026-12-28",
+                "slot": "11:00"
+              },
+              {
+                "visit_id": "V03",
+                "technician_id": "T1",
+                "visit_date": "2026-12-28",
+                "slot": "14:00"
+              },
+              {
+                "visit_id": "V04",
+                "technician_id": "T1",
+                "visit_date": "2026-12-28",
+                "slot": "16:00"
+              },
+              {
+                "visit_id": "V05",
+                "technician_id": "T2",
+                "visit_date": "2026-12-28",
+                "slot": "09:00"
+              },
+              {
+                "visit_id": "V06",
+                "technician_id": "T2",
+                "visit_date": "2026-12-28",
+                "slot": "11:00"
+              },
+              {
+                "visit_id": "V07",
+                "technician_id": "T2",
+                "visit_date": "2026-12-28",
+                "slot": "14:00"
+              },
+              {
+                "visit_id": "V08",
+                "technician_id": "T2",
+                "visit_date": "2026-12-28",
+                "slot": "16:00"
+              },
+              {
+                "visit_id": "V09",
+                "technician_id": "T3",
+                "visit_date": "2026-12-28",
+                "slot": "09:00"
+              },
+              {
+                "visit_id": "V10",
+                "technician_id": "T3",
+                "visit_date": "2026-12-28",
+                "slot": "11:00"
+              }
+            ],
+            "waiting": [
+              {
+                "customer_id": "C11",
+                "position": 1,
+                "appliance": "washer"
+              },
+              {
+                "customer_id": "C12",
+                "position": 2,
+                "appliance": "washer"
+              },
+              {
+                "customer_id": "C13",
+                "position": 3,
+                "appliance": "washer"
+              },
+              {
+                "customer_id": "C14",
+                "position": 4,
+                "appliance": "washer"
+              }
+            ],
+            "visit_date": "2026-12-28",
+            "audit": [],
+            "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+            "model_mode": "offline"
+          },
+          "outputs": {
+            "visit_id": "V03",
+            "keypad": "1",
+            "reply": "Actually, I will not be home",
+            "question": "",
+            "call_status": "confirm",
+            "message": "Thanks for confirming tomorrow’s visit.",
+            "details": {
+              "problem": null,
+              "landmark": null,
+              "preferred_slot": null,
+              "intent": "cancel",
+              "urgent": false
+            },
+            "faq_answer": null,
+            "faq_source": null,
+            "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+            "outcome": "cancelled_waitlist_filled",
+            "schedule": [
+              {
+                "visit_id": "V01",
+                "technician_id": "T1",
+                "visit_date": "2026-12-28",
+                "slot": "09:00"
+              },
+              {
+                "visit_id": "V02",
+                "technician_id": "T1",
+                "visit_date": "2026-12-28",
+                "slot": "11:00"
+              },
+              {
+                "visit_id": "V04",
+                "technician_id": "T1",
+                "visit_date": "2026-12-28",
+                "slot": "16:00"
+              },
+              {
+                "visit_id": "V05",
+                "technician_id": "T2",
+                "visit_date": "2026-12-28",
+                "slot": "09:00"
+              },
+              {
+                "visit_id": "V06",
+                "technician_id": "T2",
+                "visit_date": "2026-12-28",
+                "slot": "11:00"
+              },
+              {
+                "visit_id": "V07",
+                "technician_id": "T2",
+                "visit_date": "2026-12-28",
+                "slot": "14:00"
+              },
+              {
+                "visit_id": "V08",
+                "technician_id": "T2",
+                "visit_date": "2026-12-28",
+                "slot": "16:00"
+              },
+              {
+                "visit_id": "V09",
+                "technician_id": "T3",
+                "visit_date": "2026-12-28",
+                "slot": "09:00"
+              },
+              {
+                "visit_id": "V10",
+                "technician_id": "T3",
+                "visit_date": "2026-12-28",
+                "slot": "11:00"
+              },
+              {
+                "visit_id": "WC11",
+                "technician_id": "T1",
+                "visit_date": "2026-12-28",
+                "slot": "14:00",
+                "waiting_customer_id": "C11",
+                "appliance": "washer"
+              }
+            ],
+            "waiting": [
+              {
+                "customer_id": "C12",
+                "position": 2,
+                "appliance": "washer"
+              },
+              {
+                "customer_id": "C13",
+                "position": 3,
+                "appliance": "washer"
+              },
+              {
+                "customer_id": "C14",
+                "position": 4,
+                "appliance": "washer"
+              }
+            ],
+            "audit": [
+              {
+                "node": "calling",
+                "keypad": "1",
+                "status": "confirm",
+                "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+              },
+              {
+                "node": "details",
+                "extracted": {
+                  "problem": null,
+                  "landmark": null,
+                  "preferred_slot": null,
+                  "intent": "cancel",
+                  "urgent": false
+                },
+                "faq_source": null
+              },
+              {
+                "node": "decision",
+                "outcome": "cancelled_waitlist_filled",
+                "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot."
+              }
+            ],
+            "human": false,
+            "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+            "visit_date": "2026-12-28",
+            "model_mode": "offline"
+          },
+          "children": [
+            {
+              "id": "01a2b78d-01fe-7611-a9c6-f25699892c0a",
+              "name": "calling",
+              "run_type": "chain",
+              "start_time": "2026-12-27 12:50:01.342325+00:00",
+              "end_time": "2026-12-27 12:50:01.361141+00:00",
+              "error": null,
+              "inputs": {
+                "visit_id": "V03",
+                "keypad": "1",
+                "reply": "Actually, I will not be home",
+                "question": "",
+                "schedule": [
+                  {
+                    "visit_id": "V01",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V02",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "V03",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "14:00"
+                  },
+                  {
+                    "visit_id": "V04",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "16:00"
+                  },
+                  {
+                    "visit_id": "V05",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V06",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "V07",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "14:00"
+                  },
+                  {
+                    "visit_id": "V08",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "16:00"
+                  },
+                  {
+                    "visit_id": "V09",
+                    "technician_id": "T3",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V10",
+                    "technician_id": "T3",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  }
+                ],
+                "waiting": [
+                  {
+                    "customer_id": "C11",
+                    "position": 1,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C12",
+                    "position": 2,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C13",
+                    "position": 3,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C14",
+                    "position": 4,
+                    "appliance": "washer"
+                  }
+                ],
+                "audit": [],
+                "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+                "visit_date": "2026-12-28",
+                "model_mode": "offline"
+              },
+              "outputs": {
+                "call_status": "confirm",
+                "message": "Thanks for confirming tomorrow’s visit.",
+                "audit": [
+                  {
+                    "node": "calling",
+                    "keypad": "1",
+                    "status": "confirm",
+                    "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                  }
+                ]
+              },
+              "children": [
+                {
+                  "id": "01a2b78d-020e-74e9-b430-ad5a05868e34",
+                  "name": "calling-agent",
+                  "run_type": "chain",
+                  "start_time": "2026-12-27 12:50:01.358682+00:00",
+                  "end_time": "2026-12-27 12:50:01.358965+00:00",
+                  "error": null,
+                  "inputs": {
+                    "s": {
+                      "visit_id": "V03",
+                      "keypad": "1",
+                      "reply": "Actually, I will not be home",
+                      "question": "",
+                      "schedule": [
+                        {
+                          "visit_id": "V01",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V02",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        },
+                        {
+                          "visit_id": "V03",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "14:00"
+                        },
+                        {
+                          "visit_id": "V04",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "16:00"
+                        },
+                        {
+                          "visit_id": "V05",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V06",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        },
+                        {
+                          "visit_id": "V07",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "14:00"
+                        },
+                        {
+                          "visit_id": "V08",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "16:00"
+                        },
+                        {
+                          "visit_id": "V09",
+                          "technician_id": "T3",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V10",
+                          "technician_id": "T3",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        }
+                      ],
+                      "waiting": [
+                        {
+                          "customer_id": "C11",
+                          "position": 1,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C12",
+                          "position": 2,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C13",
+                          "position": 3,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C14",
+                          "position": 4,
+                          "appliance": "washer"
+                        }
+                      ],
+                      "audit": [],
+                      "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+                      "visit_date": "2026-12-28",
+                      "model_mode": "offline"
+                    }
+                  },
+                  "outputs": {
+                    "call_status": "confirm",
+                    "message": "Thanks for confirming tomorrow’s visit.",
+                    "audit": [
+                      {
+                        "node": "calling",
+                        "keypad": "1",
+                        "status": "confirm",
+                        "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "id": "01a2b78d-020f-71aa-adf2-bf5a3b60e509",
+                  "name": "after_call",
+                  "run_type": "chain",
+                  "start_time": "2026-12-27 12:50:01.359361+00:00",
+                  "end_time": "2026-12-27 12:50:01.360892+00:00",
+                  "error": null,
+                  "inputs": {
+                    "visit_id": "V03",
+                    "keypad": "1",
+                    "reply": "Actually, I will not be home",
+                    "question": "",
+                    "call_status": "confirm",
+                    "message": "Thanks for confirming tomorrow’s visit.",
+                    "schedule": [
+                      {
+                        "visit_id": "V01",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V02",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      },
+                      {
+                        "visit_id": "V03",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "14:00"
+                      },
+                      {
+                        "visit_id": "V04",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "16:00"
+                      },
+                      {
+                        "visit_id": "V05",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V06",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      },
+                      {
+                        "visit_id": "V07",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "14:00"
+                      },
+                      {
+                        "visit_id": "V08",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "16:00"
+                      },
+                      {
+                        "visit_id": "V09",
+                        "technician_id": "T3",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V10",
+                        "technician_id": "T3",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      }
+                    ],
+                    "waiting": [
+                      {
+                        "customer_id": "C11",
+                        "position": 1,
+                        "appliance": "washer"
+                      },
+                      {
+                        "customer_id": "C12",
+                        "position": 2,
+                        "appliance": "washer"
+                      },
+                      {
+                        "customer_id": "C13",
+                        "position": 3,
+                        "appliance": "washer"
+                      },
+                      {
+                        "customer_id": "C14",
+                        "position": 4,
+                        "appliance": "washer"
+                      }
+                    ],
+                    "audit": [
+                      {
+                        "node": "calling",
+                        "keypad": "1",
+                        "status": "confirm",
+                        "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                      }
+                    ],
+                    "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+                    "visit_date": "2026-12-28",
+                    "model_mode": "offline"
+                  },
+                  "outputs": {
+                    "output": "details"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "01a2b78d-0214-7596-b6c4-367b253c9826",
+              "name": "details",
+              "run_type": "chain",
+              "start_time": "2026-12-27 12:50:01.364068+00:00",
+              "end_time": "2026-12-27 12:50:01.377227+00:00",
+              "error": null,
+              "inputs": {
+                "visit_id": "V03",
+                "keypad": "1",
+                "reply": "Actually, I will not be home",
+                "question": "",
+                "call_status": "confirm",
+                "message": "Thanks for confirming tomorrow’s visit.",
+                "schedule": [
+                  {
+                    "visit_id": "V01",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V02",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "V03",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "14:00"
+                  },
+                  {
+                    "visit_id": "V04",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "16:00"
+                  },
+                  {
+                    "visit_id": "V05",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V06",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "V07",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "14:00"
+                  },
+                  {
+                    "visit_id": "V08",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "16:00"
+                  },
+                  {
+                    "visit_id": "V09",
+                    "technician_id": "T3",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V10",
+                    "technician_id": "T3",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  }
+                ],
+                "waiting": [
+                  {
+                    "customer_id": "C11",
+                    "position": 1,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C12",
+                    "position": 2,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C13",
+                    "position": 3,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C14",
+                    "position": 4,
+                    "appliance": "washer"
+                  }
+                ],
+                "audit": [
+                  {
+                    "node": "calling",
+                    "keypad": "1",
+                    "status": "confirm",
+                    "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                  }
+                ],
+                "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+                "visit_date": "2026-12-28",
+                "model_mode": "offline"
+              },
+              "outputs": {
+                "details": {
+                  "problem": null,
+                  "landmark": null,
+                  "preferred_slot": null,
+                  "intent": "cancel",
+                  "urgent": false
+                },
+                "faq_answer": null,
+                "faq_source": null,
+                "audit": [
+                  {
+                    "node": "calling",
+                    "keypad": "1",
+                    "status": "confirm",
+                    "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                  },
+                  {
+                    "node": "details",
+                    "extracted": {
+                      "problem": null,
+                      "landmark": null,
+                      "preferred_slot": null,
+                      "intent": "cancel",
+                      "urgent": false
+                    },
+                    "faq_source": null
+                  }
+                ]
+              },
+              "children": [
+                {
+                  "id": "01a2b78d-0219-762c-afa7-a0f2a28f558f",
+                  "name": "detail-agent",
+                  "run_type": "chain",
+                  "start_time": "2026-12-27 12:50:01.369266+00:00",
+                  "end_time": "2026-12-27 12:50:01.377120+00:00",
+                  "error": null,
+                  "inputs": {
+                    "s": {
+                      "visit_id": "V03",
+                      "keypad": "1",
+                      "reply": "Actually, I will not be home",
+                      "question": "",
+                      "call_status": "confirm",
+                      "message": "Thanks for confirming tomorrow’s visit.",
+                      "schedule": [
+                        {
+                          "visit_id": "V01",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V02",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        },
+                        {
+                          "visit_id": "V03",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "14:00"
+                        },
+                        {
+                          "visit_id": "V04",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "16:00"
+                        },
+                        {
+                          "visit_id": "V05",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V06",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        },
+                        {
+                          "visit_id": "V07",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "14:00"
+                        },
+                        {
+                          "visit_id": "V08",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "16:00"
+                        },
+                        {
+                          "visit_id": "V09",
+                          "technician_id": "T3",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V10",
+                          "technician_id": "T3",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        }
+                      ],
+                      "waiting": [
+                        {
+                          "customer_id": "C11",
+                          "position": 1,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C12",
+                          "position": 2,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C13",
+                          "position": 3,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C14",
+                          "position": 4,
+                          "appliance": "washer"
+                        }
+                      ],
+                      "audit": [
+                        {
+                          "node": "calling",
+                          "keypad": "1",
+                          "status": "confirm",
+                          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                        }
+                      ],
+                      "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+                      "visit_date": "2026-12-28",
+                      "model_mode": "offline"
+                    }
+                  },
+                  "outputs": {
+                    "details": {
+                      "problem": null,
+                      "landmark": null,
+                      "preferred_slot": null,
+                      "intent": "cancel",
+                      "urgent": false
+                    },
+                    "faq_answer": null,
+                    "faq_source": null,
+                    "audit": [
+                      {
+                        "node": "calling",
+                        "keypad": "1",
+                        "status": "confirm",
+                        "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                      },
+                      {
+                        "node": "details",
+                        "extracted": {
+                          "problem": null,
+                          "landmark": null,
+                          "preferred_slot": null,
+                          "intent": "cancel",
+                          "urgent": false
+                        },
+                        "faq_source": null
+                      }
+                    ]
+                  },
+                  "children": [
+                    {
+                      "id": "01a2b78d-021a-767e-8bcc-e5bc95252775",
+                      "name": "detail-model-structured-output",
+                      "run_type": "chain",
+                      "start_time": "2026-12-27 12:50:01.370130+00:00",
+                      "end_time": "2026-12-27 12:50:01.377070+00:00",
+                      "error": null,
+                      "inputs": {
+                        "reply": "Actually, I will not be home",
+                        "intent": "confirm",
+                        "mode": "offline"
+                      },
+                      "outputs": {
+                        "intent": "cancel",
+                        "urgent": false
+                      },
+                      "children": [
+                        {
+                          "id": "01a2b78d-021d-716d-813b-f6798138759a",
+                          "name": "RunnableLambda",
+                          "run_type": "chain",
+                          "start_time": "2026-12-27 12:50:01.373793+00:00",
+                          "end_time": "2026-12-27 12:50:01.376704+00:00",
+                          "error": null,
+                          "inputs": {
+                            "reply": "Actually, I will not be home",
+                            "intent": "confirm"
+                          },
+                          "outputs": {
+                            "output": "problem=None landmark=None preferred_slot=None intent='cancel' urgent=False"
+                          },
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "01a2b78d-022d-7487-8157-5b71b6b872b9",
+              "name": "decision",
+              "run_type": "chain",
+              "start_time": "2026-12-27 12:50:01.389814+00:00",
+              "end_time": "2026-12-27 12:50:01.408846+00:00",
+              "error": null,
+              "inputs": {
+                "visit_id": "V03",
+                "keypad": "1",
+                "reply": "Actually, I will not be home",
+                "question": "",
+                "call_status": "confirm",
+                "message": "Thanks for confirming tomorrow’s visit.",
+                "details": {
+                  "problem": null,
+                  "landmark": null,
+                  "preferred_slot": null,
+                  "intent": "cancel",
+                  "urgent": false
+                },
+                "faq_answer": null,
+                "faq_source": null,
+                "schedule": [
+                  {
+                    "visit_id": "V01",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V02",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "V03",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "14:00"
+                  },
+                  {
+                    "visit_id": "V04",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "16:00"
+                  },
+                  {
+                    "visit_id": "V05",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V06",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "V07",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "14:00"
+                  },
+                  {
+                    "visit_id": "V08",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "16:00"
+                  },
+                  {
+                    "visit_id": "V09",
+                    "technician_id": "T3",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V10",
+                    "technician_id": "T3",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  }
+                ],
+                "waiting": [
+                  {
+                    "customer_id": "C11",
+                    "position": 1,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C12",
+                    "position": 2,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C13",
+                    "position": 3,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C14",
+                    "position": 4,
+                    "appliance": "washer"
+                  }
+                ],
+                "audit": [
+                  {
+                    "node": "calling",
+                    "keypad": "1",
+                    "status": "confirm",
+                    "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                  },
+                  {
+                    "node": "details",
+                    "extracted": {
+                      "problem": null,
+                      "landmark": null,
+                      "preferred_slot": null,
+                      "intent": "cancel",
+                      "urgent": false
+                    },
+                    "faq_source": null
+                  }
+                ],
+                "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+                "visit_date": "2026-12-28",
+                "model_mode": "offline"
+              },
+              "outputs": {
+                "outcome": "cancelled_waitlist_filled",
+                "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+                "human": false,
+                "schedule": [
+                  {
+                    "visit_id": "V01",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V02",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "V04",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "16:00"
+                  },
+                  {
+                    "visit_id": "V05",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V06",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "V07",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "14:00"
+                  },
+                  {
+                    "visit_id": "V08",
+                    "technician_id": "T2",
+                    "visit_date": "2026-12-28",
+                    "slot": "16:00"
+                  },
+                  {
+                    "visit_id": "V09",
+                    "technician_id": "T3",
+                    "visit_date": "2026-12-28",
+                    "slot": "09:00"
+                  },
+                  {
+                    "visit_id": "V10",
+                    "technician_id": "T3",
+                    "visit_date": "2026-12-28",
+                    "slot": "11:00"
+                  },
+                  {
+                    "visit_id": "WC11",
+                    "technician_id": "T1",
+                    "visit_date": "2026-12-28",
+                    "slot": "14:00",
+                    "waiting_customer_id": "C11",
+                    "appliance": "washer"
+                  }
+                ],
+                "waiting": [
+                  {
+                    "customer_id": "C12",
+                    "position": 2,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C13",
+                    "position": 3,
+                    "appliance": "washer"
+                  },
+                  {
+                    "customer_id": "C14",
+                    "position": 4,
+                    "appliance": "washer"
+                  }
+                ],
+                "audit": [
+                  {
+                    "node": "calling",
+                    "keypad": "1",
+                    "status": "confirm",
+                    "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                  },
+                  {
+                    "node": "details",
+                    "extracted": {
+                      "problem": null,
+                      "landmark": null,
+                      "preferred_slot": null,
+                      "intent": "cancel",
+                      "urgent": false
+                    },
+                    "faq_source": null
+                  },
+                  {
+                    "node": "decision",
+                    "outcome": "cancelled_waitlist_filled",
+                    "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot."
+                  }
+                ]
+              },
+              "children": [
+                {
+                  "id": "01a2b78d-023b-7067-9815-251a110ac583",
+                  "name": "decision-agent",
+                  "run_type": "chain",
+                  "start_time": "2026-12-27 12:50:01.403386+00:00",
+                  "end_time": "2026-12-27 12:50:01.406311+00:00",
+                  "error": null,
+                  "inputs": {
+                    "s": {
+                      "visit_id": "V03",
+                      "keypad": "1",
+                      "reply": "Actually, I will not be home",
+                      "question": "",
+                      "call_status": "confirm",
+                      "message": "Thanks for confirming tomorrow’s visit.",
+                      "details": {
+                        "problem": null,
+                        "landmark": null,
+                        "preferred_slot": null,
+                        "intent": "cancel",
+                        "urgent": false
+                      },
+                      "faq_answer": null,
+                      "faq_source": null,
+                      "schedule": [
+                        {
+                          "visit_id": "V01",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V02",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        },
+                        {
+                          "visit_id": "V03",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "14:00"
+                        },
+                        {
+                          "visit_id": "V04",
+                          "technician_id": "T1",
+                          "visit_date": "2026-12-28",
+                          "slot": "16:00"
+                        },
+                        {
+                          "visit_id": "V05",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V06",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        },
+                        {
+                          "visit_id": "V07",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "14:00"
+                        },
+                        {
+                          "visit_id": "V08",
+                          "technician_id": "T2",
+                          "visit_date": "2026-12-28",
+                          "slot": "16:00"
+                        },
+                        {
+                          "visit_id": "V09",
+                          "technician_id": "T3",
+                          "visit_date": "2026-12-28",
+                          "slot": "09:00"
+                        },
+                        {
+                          "visit_id": "V10",
+                          "technician_id": "T3",
+                          "visit_date": "2026-12-28",
+                          "slot": "11:00"
+                        }
+                      ],
+                      "waiting": [
+                        {
+                          "customer_id": "C11",
+                          "position": 1,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C12",
+                          "position": 2,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C13",
+                          "position": 3,
+                          "appliance": "washer"
+                        },
+                        {
+                          "customer_id": "C14",
+                          "position": 4,
+                          "appliance": "washer"
+                        }
+                      ],
+                      "audit": [
+                        {
+                          "node": "calling",
+                          "keypad": "1",
+                          "status": "confirm",
+                          "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                        },
+                        {
+                          "node": "details",
+                          "extracted": {
+                            "problem": null,
+                            "landmark": null,
+                            "preferred_slot": null,
+                            "intent": "cancel",
+                            "urgent": false
+                          },
+                          "faq_source": null
+                        }
+                      ],
+                      "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+                      "visit_date": "2026-12-28",
+                      "model_mode": "offline"
+                    }
+                  },
+                  "outputs": {
+                    "outcome": "cancelled_waitlist_filled",
+                    "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+                    "human": false,
+                    "schedule": [
+                      {
+                        "visit_id": "V01",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V02",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      },
+                      {
+                        "visit_id": "V04",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "16:00"
+                      },
+                      {
+                        "visit_id": "V05",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V06",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      },
+                      {
+                        "visit_id": "V07",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "14:00"
+                      },
+                      {
+                        "visit_id": "V08",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "16:00"
+                      },
+                      {
+                        "visit_id": "V09",
+                        "technician_id": "T3",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V10",
+                        "technician_id": "T3",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      },
+                      {
+                        "visit_id": "WC11",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "14:00",
+                        "waiting_customer_id": "C11",
+                        "appliance": "washer"
+                      }
+                    ],
+                    "waiting": [
+                      {
+                        "customer_id": "C12",
+                        "position": 2,
+                        "appliance": "washer"
+                      },
+                      {
+                        "customer_id": "C13",
+                        "position": 3,
+                        "appliance": "washer"
+                      },
+                      {
+                        "customer_id": "C14",
+                        "position": 4,
+                        "appliance": "washer"
+                      }
+                    ],
+                    "audit": [
+                      {
+                        "node": "calling",
+                        "keypad": "1",
+                        "status": "confirm",
+                        "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                      },
+                      {
+                        "node": "details",
+                        "extracted": {
+                          "problem": null,
+                          "landmark": null,
+                          "preferred_slot": null,
+                          "intent": "cancel",
+                          "urgent": false
+                        },
+                        "faq_source": null
+                      },
+                      {
+                        "node": "decision",
+                        "outcome": "cancelled_waitlist_filled",
+                        "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot."
+                      }
+                    ]
+                  },
+                  "children": []
+                },
+                {
+                  "id": "01a2b78d-023e-7430-91cc-67fc866b03b4",
+                  "name": "RunnableCallable",
+                  "run_type": "chain",
+                  "start_time": "2026-12-27 12:50:01.406739+00:00",
+                  "end_time": "2026-12-27 12:50:01.408487+00:00",
+                  "error": null,
+                  "inputs": {
+                    "outcome": "cancelled_waitlist_filled",
+                    "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot.",
+                    "human": false,
+                    "schedule": [
+                      {
+                        "visit_id": "V01",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V02",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      },
+                      {
+                        "visit_id": "V04",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "16:00"
+                      },
+                      {
+                        "visit_id": "V05",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V06",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      },
+                      {
+                        "visit_id": "V07",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "14:00"
+                      },
+                      {
+                        "visit_id": "V08",
+                        "technician_id": "T2",
+                        "visit_date": "2026-12-28",
+                        "slot": "16:00"
+                      },
+                      {
+                        "visit_id": "V09",
+                        "technician_id": "T3",
+                        "visit_date": "2026-12-28",
+                        "slot": "09:00"
+                      },
+                      {
+                        "visit_id": "V10",
+                        "technician_id": "T3",
+                        "visit_date": "2026-12-28",
+                        "slot": "11:00"
+                      },
+                      {
+                        "visit_id": "WC11",
+                        "technician_id": "T1",
+                        "visit_date": "2026-12-28",
+                        "slot": "14:00",
+                        "waiting_customer_id": "C11",
+                        "appliance": "washer"
+                      }
+                    ],
+                    "waiting": [
+                      {
+                        "customer_id": "C12",
+                        "position": 2,
+                        "appliance": "washer"
+                      },
+                      {
+                        "customer_id": "C13",
+                        "position": 3,
+                        "appliance": "washer"
+                      },
+                      {
+                        "customer_id": "C14",
+                        "position": 4,
+                        "appliance": "washer"
+                      }
+                    ],
+                    "audit": [
+                      {
+                        "node": "calling",
+                        "keypad": "1",
+                        "status": "confirm",
+                        "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+                      },
+                      {
+                        "node": "details",
+                        "extracted": {
+                          "problem": null,
+                          "landmark": null,
+                          "preferred_slot": null,
+                          "intent": "cancel",
+                          "urgent": false
+                        },
+                        "faq_source": null
+                      },
+                      {
+                        "node": "decision",
+                        "outcome": "cancelled_waitlist_filled",
+                        "reason": "Visit cancelled; earliest waiting-list customer allocated freed slot."
+                      }
+                    ],
+                    "visit_id": "V03",
+                    "keypad": "1",
+                    "reply": "Actually, I will not be home",
+                    "question": "",
+                    "call_status": "confirm",
+                    "message": "Thanks for confirming tomorrow’s visit.",
+                    "details": {
+                      "problem": null,
+                      "landmark": null,
+                      "preferred_slot": null,
+                      "intent": "cancel",
+                      "urgent": false
+                    },
+                    "faq_answer": null,
+                    "faq_source": null,
+                    "event_id": "55470e45-7424-4938-9e9f-43e09379a395",
+                    "visit_date": "2026-12-28",
+                    "model_mode": "offline"
+                  },
+                  "outputs": {
+                    "output": "done"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

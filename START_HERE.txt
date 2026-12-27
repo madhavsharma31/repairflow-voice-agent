@@ -1,0 +1,7 @@
+RepairFlow — open README.md first.
+1. Run tests and demo in mock mode.
+2. On Acer (Docker Desktop), run real database verification.
+3. Connect your free LangSmith Developer account, publish two trace links, and use an eligible free model if available.
+4. Upload code to GitHub after review.
+5. Record your three-minute demo using docs/review-guide.md.
+Never put API keys in the repo or send them through chat.

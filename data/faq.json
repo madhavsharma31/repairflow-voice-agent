@@ -1,0 +1,6 @@
+[
+  {"id":"arrival","question":"When will the technician arrive? What are the visit slots? कब आएंगे समय","answer":"Available visit slots are 09:00, 11:00, 14:00 and 16:00, subject to availability."},
+  {"id":"inspection","question":"What is the inspection or diagnostic visit fee? जांच फीस","answer":"Mock inspection visit fee: INR 199. Parts and repair work require a separate quote after inspection."},
+  {"id":"reschedule","question":"Can I change my appointment or reschedule? समय बदलना","answer":"You can request another available slot. The team will confirm your updated appointment."},
+  {"id":"warranty","question":"Do you provide a warranty on repairs? वारंटी","answer":"Mock policy: workmanship warranty is 7 days; parts warranties depend on the part."}
+]

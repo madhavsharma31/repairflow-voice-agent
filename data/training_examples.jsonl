@@ -1,0 +1,10 @@
+{"input":"problem: washer leaking; landmark: blue gate; 09:00","keypad_intent":"confirm","output":{"problem":"washer leaking","landmark":"blue gate","preferred_slot":"09:00","intent":"confirm","urgent":false}}
+{"input":"समस्या: फ्रिज ठंडा नहीं; लैंडमार्क: मंदिर; समय: शाम 4","keypad_intent":"reschedule","output":{"problem":"फ्रिज ठंडा नहीं","landmark":"मंदिर","preferred_slot":"16:00","intent":"reschedule","urgent":false}}
+{"input":"Actually, I will not be home","keypad_intent":"confirm","output":{"problem":null,"landmark":null,"preferred_slot":null,"intent":"cancel","urgent":false}}
+{"input":"Come sometime after lunch, maybe","keypad_intent":"reschedule","output":{"problem":null,"landmark":null,"preferred_slot":null,"intent":"unclear","urgent":false}}
+{"input":"problem: microwave not heating; landmark: library; time: 11:00","keypad_intent":"reschedule","output":{"problem":"microwave not heating","landmark":"library","preferred_slot":"11:00","intent":"reschedule","urgent":false}}
+{"input":"problem: burning smell; landmark: school; 14:00","keypad_intent":"confirm","output":{"problem":"burning smell","landmark":"school","preferred_slot":"14:00","intent":"confirm","urgent":true}}
+{"input":"Do not call me again","keypad_intent":"confirm","output":{"problem":null,"landmark":null,"preferred_slot":null,"intent":"opt_out","urgent":false}}
+{"input":"समस्या: मशीन से धुआं; लैंडमार्क: पार्क; सुबह 9","keypad_intent":"confirm","output":{"problem":"मशीन से धुआं","landmark":"पार्क","preferred_slot":"09:00","intent":"confirm","urgent":true}}
+{"input":"घर पर नहीं","keypad_intent":"confirm","output":{"problem":null,"landmark":null,"preferred_slot":null,"intent":"cancel","urgent":false}}
+{"input":"problem: fridge leaking; landmark: old market; 2 pm","keypad_intent":"confirm","output":{"problem":"fridge leaking","landmark":"old market","preferred_slot":"14:00","intent":"confirm","urgent":false}}
