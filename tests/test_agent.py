@@ -69,3 +69,22 @@ def test_full_day():
     assert all(r["outcome"] in {"cancelled_waitlist_filled","no_answer","confirmed"} for r in result["calls"])
     assert len(result["schedule"])==10 and len(result["waiting_list"])==3
     assert len(db.responses)==10
+
+
+def test_local_model_guard_and_schema(monkeypatch):
+    import json
+    import io
+    import urllib.request
+    from repair_agent.extraction import extract
+    def mock_urlopen(request, timeout):
+        body=json.loads(request.data)
+        assert body["response_format"]["type"]=="json_object"
+        assert body["response_format"]["schema"]["properties"]["intent"]
+        result={"problem":"imaginary damage","landmark":"invented landmark","preferred_slot":"16:00","intent":"cancel","urgent":False}
+        payload={"choices":[{"message":{"content":json.dumps(result)}}]}
+        return io.BytesIO(json.dumps(payload).encode())
+    monkeypatch.setattr(urllib.request,"urlopen",mock_urlopen)
+    result=extract("problem: washer leaking; landmark: blue gate; 09:00","confirm","local")
+    assert result.problem=="washer leaking" and result.landmark=="blue gate"
+    assert result.preferred_slot=="09:00"
+    assert result.intent=="unclear"  # model disagreed, never auto-cancel

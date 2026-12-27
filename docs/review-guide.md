@@ -6,7 +6,7 @@
 
 **0:25–0:50: Graph.** Open the integration diagram. “LangGraph connects the calling, detail and decision agents. The first validates keypad responses, the detail agent validates Hindi or English free text with Pydantic. The decision agent applies deterministic booking rules. Human handoff is a conditional edge.”
 
-**0:50–1:40: Live UI.** Run Case 3 after resetting: confirmation overridden by cancellation, waiting-list customer C11 gets the freed slot. Run Case 5 and Case 6 after resetting each: full slot is held and sent to human; burning smell is escalated. For Hindi example, choose Custom and enter `समस्या: फ्रिज ठंडा नहीं; लैंडमार्क: मंदिर; समय: दोपहर 2`. Show resulting JSON. Use approved model only if verified; otherwise explicitly state offline mode.
+**0:50–1:40: Live UI.** Run Case 3 after resetting: confirmation overridden by cancellation, waiting-list customer C11 gets the freed slot. Run Case 5 and Case 6 after resetting each: full slot is held and sent to human; burning smell is escalated. For Hindi example, choose Custom and enter `समस्या: फ्रिज ठंडा नहीं; लैंडमार्क: मंदिर; समय: दोपहर 2`. Show resulting JSON. Choose Model=local and Storage=live for the verified free model run. In a machine without the local model, choose offline and state that explicitly.
 
 **1:40–2:15: Tests and FAQ.** Run the demo CLI or show actual results; all eight required scenarios passed in offline simulation. Show Case 7 rejects an unsupported quote. Show opt-out and expiry handling.
 

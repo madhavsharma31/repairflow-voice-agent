@@ -9,7 +9,7 @@ from repair_agent.cases import CASES
 st.set_page_config(page_title="RepairFlow | Voice AI Agent",page_icon="🛠️",layout="wide")
 st.title("RepairFlow")
 st.caption("Shramii Voice AI Agent • Mock repair booking simulator • No actual phone calls")
-mode=st.sidebar.radio("Model",["offline","gemini"],help="Offline uses deterministic text extraction; Gemini uses LangChain structured model calls. Gemini requires a locally configured key.")
+mode=st.sidebar.radio("Model",["offline","local","gemini"],help="Offline uses deterministic extraction; local uses the free localhost-only Qwen model; Gemini requires an eligible free API key.")
 storage=st.sidebar.radio("Storage",["mock","live"],help="Live uses PostgreSQL and MongoDB with Docker Compose.")
 if storage not in st.session_state:
     try:

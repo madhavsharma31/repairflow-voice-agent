@@ -1,0 +1,155 @@
+{
+  "extraction_examples": [
+    {
+      "input": "problem: washer leaking; landmark: blue gate; 09:00",
+      "output": {
+        "problem": "washer leaking",
+        "landmark": "blue gate",
+        "preferred_slot": "09:00",
+        "intent": "confirm",
+        "urgent": false
+      }
+    },
+    {
+      "input": "समस्या: फ्रिज ठंडा नहीं; लैंडमार्क: मंदिर; समय: शाम 4",
+      "output": {
+        "problem": "फ्रिज ठंडा नहीं",
+        "landmark": "मंदिर",
+        "preferred_slot": "16:00",
+        "intent": "reschedule",
+        "urgent": false
+      }
+    }
+  ],
+  "booking_run": {
+    "visit_id": "V03",
+    "keypad": "1",
+    "reply": "problem: washer leaking; landmark: blue gate; 14:00",
+    "question": "",
+    "call_status": "confirm",
+    "message": "Thanks for confirming tomorrow’s visit.",
+    "details": {
+      "problem": "washer leaking",
+      "landmark": "blue gate",
+      "preferred_slot": "14:00",
+      "intent": "confirm",
+      "urgent": false
+    },
+    "faq_answer": null,
+    "faq_source": null,
+    "reason": "Customer confirmed original booked slot and provided complete details.",
+    "outcome": "confirmed",
+    "schedule": [
+      {
+        "visit_id": "V01",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V02",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V03",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V04",
+        "technician_id": "T1",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V05",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V06",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      },
+      {
+        "visit_id": "V07",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "14:00"
+      },
+      {
+        "visit_id": "V08",
+        "technician_id": "T2",
+        "visit_date": "2026-12-28",
+        "slot": "16:00"
+      },
+      {
+        "visit_id": "V09",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "09:00"
+      },
+      {
+        "visit_id": "V10",
+        "technician_id": "T3",
+        "visit_date": "2026-12-28",
+        "slot": "11:00"
+      }
+    ],
+    "waiting": [
+      {
+        "customer_id": "C11",
+        "position": 1,
+        "appliance": "washer"
+      },
+      {
+        "customer_id": "C12",
+        "position": 2,
+        "appliance": "washer"
+      },
+      {
+        "customer_id": "C13",
+        "position": 3,
+        "appliance": "washer"
+      },
+      {
+        "customer_id": "C14",
+        "position": 4,
+        "appliance": "washer"
+      }
+    ],
+    "audit": [
+      {
+        "node": "calling",
+        "keypad": "1",
+        "status": "confirm",
+        "prompt": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "node": "details",
+        "extracted": {
+          "problem": "washer leaking",
+          "landmark": "blue gate",
+          "preferred_slot": "14:00",
+          "intent": "confirm",
+          "urgent": false
+        },
+        "faq_source": null
+      },
+      {
+        "node": "decision",
+        "outcome": "confirmed",
+        "reason": "Customer confirmed original booked slot and provided complete details."
+      }
+    ],
+    "human": false,
+    "event_id": "1f9fc62e-5101-481d-8e22-cc35dfb3d9ad",
+    "visit_date": "2026-12-28",
+    "model_mode": "local"
+  }
+}

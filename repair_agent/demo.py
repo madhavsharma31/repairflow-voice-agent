@@ -27,7 +27,7 @@ def failed_trace():
 
 def main():
     load_dotenv()
-    ap=argparse.ArgumentParser();ap.add_argument("--model",choices=["offline","gemini"],default="offline")
+    ap=argparse.ArgumentParser();ap.add_argument("--model",choices=["offline","local","gemini"],default="offline")
     ap.add_argument("--db",choices=["mock","live"],default="mock");ap.add_argument("--out",default="evidence/results.json")
     ap.add_argument("--publish-traces",action="store_true");args=ap.parse_args()
     if args.publish_traces and (not os.getenv("LANGSMITH_API_KEY") or os.getenv("LANGSMITH_TRACING","").lower()!="true"):
