@@ -3,8 +3,23 @@ import io
 import base64
 
 
+def decode_recording(audio):
+    """Decode the WAV before Whisper to avoid incompatible PyAV options."""
+    import av
+    import numpy as np
+
+    converter = av.AudioResampler(format="fltp", layout="mono", rate=16000)
+    with av.open(io.BytesIO(audio), mode="r") as source:
+        chunks = [out.to_ndarray().reshape(-1) for frame in source.decode(audio=0)
+                  for out in converter.resample(frame)]
+        chunks.extend(out.to_ndarray().reshape(-1) for out in converter.resample(None))
+    if not chunks:
+        raise ValueError("Empty recording")
+    return np.concatenate(chunks)
+
+
 def transcribe(model, audio, language):
-    segments, _ = model.transcribe(io.BytesIO(audio), language=language, beam_size=2)
+    segments, _ = model.transcribe(decode_recording(audio), language=language, beam_size=2)
     return " ".join(segment.text.strip() for segment in segments).strip()
 
 
