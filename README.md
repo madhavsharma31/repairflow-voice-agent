@@ -135,3 +135,7 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('Sys
 ```
 
 Restart Streamlit from the repository root. Alternatively set REPAIRFLOW_WHISPER_DIR to an existing local faster-whisper multilingual model directory. Audio transcription runs on CPU. For a fully local simulation select offline or local and disable hosted tracing. The transcript enters the usual audit workflow when submitted.
+
+### Windows voice quick start
+
+From the checkout root, run `./setup-voice.ps1` in PowerShell with the Python 3.12 launcher available. This installs dependencies in a separate .venv-voice directory, downloads multilingual Whisper base, tests a synthetic English sentence using the Windows voice, then starts Streamlit on loopback port 8502. It uses the same project configuration as the original simulator. Keep storage on mock during testing. The synthetic test does not exercise the microphone or Hindi recognition. In Custom, record a fictional reply in each language and review the text before submission.
