@@ -20,7 +20,7 @@ def calling(s:State):
 def after_call(s:State):
     # Free-text escalation must work even when the original key is invalid or cancel.
     if s.get("reply") and (OPTOUT.search(s["reply"]) or URGENT.search(s["reply"])):return "details"
-    return "details" if s["call_status"] in ("confirm","reschedule") or s.get("question") else "decision"
+    return "details" if s["call_status"] in ("confirm","reschedule") or s.get("question") or (s["call_status"] == "cancel" and s.get("reply","").strip()) else "decision"
 
 @traceable(name="detail-agent")
 def details(s:State):
@@ -37,8 +37,13 @@ def decision(s:State):
     visit=s["visit_id"]; date=s["visit_date"]; d=s.get("details",{})
     intent=d.get("intent",s["call_status"]); target=next((x for x in schedule if x["visit_id"]==visit),None)
     def output(outcome,reason,human=False):
-        return {"outcome":outcome,"reason":reason,"human":human,"schedule":schedule,"waiting":waiting,
+        return {"outcome":outcome,"reason":reason,"message":reason,"human":human,"schedule":schedule,"waiting":waiting,
                 "audit":event(s,"decision",outcome=outcome,reason=reason)}
+    if intent == "cancel" and s["call_status"] == "cancel" and s.get("reply", "").strip():
+        # A typed response accompanying key 2 may contradict the keypad.
+        from .extraction import CANCEL
+        if not CANCEL.search(s["reply"]):
+            intent = "unclear"
     if d.get("urgent"):
         return output("urgent_handoff","Potential electrical/fire hazard: stop using appliance if safe and contact human support; do not auto-schedule.",True)
     if intent=="opt_out":
