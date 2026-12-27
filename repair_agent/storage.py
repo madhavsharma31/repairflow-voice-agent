@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import date
 from .domain import seed
 from .graph import run_visit
+from .clarification import validate_parent
 
 SCHEMA=Path(__file__).resolve().parent.parent/"data"/"schema.sql"
 
@@ -21,6 +22,9 @@ class MemoryStore:
         if not visit:raise ValueError("Unknown visit")
         customer=next(c for c in s["customers"] if c["customer_id"]==visit["customer_id"])
         if not customer["contact_allowed"]:raise ValueError("Customer opted out; do not contact.")
+        if args.get("follow_up_to"):
+            latest = next((r for r in reversed(self.responses) if r["visit_id"] == args["visit_id"]), None)
+            validate_parent(latest, args)
         out=run_visit(**args,schedule=s["schedule"],waiting=s["waiting"],visit_date=s["visits"][0]["visit_date"])
         s["schedule"]=deepcopy(out["schedule"]);s["waiting"]=deepcopy(out["waiting"])
         self.responses.append({"event_id":out["event_id"],"visit_id":out["visit_id"],"keypad":out["keypad"],"outcome":out["outcome"]})
@@ -34,8 +38,15 @@ class MemoryStore:
         return out
 
 def log_document(out):
-    return {"event_id":out["event_id"],"visit_id":out["visit_id"],"keypad":out["keypad"],"transcript":out.get("reply",""),"question":out.get("question",""),
+    doc = {"event_id":out["event_id"],"visit_id":out["visit_id"],"keypad":out["keypad"],"transcript":out.get("reply",""),"question":out.get("question",""),
             "extracted_json":out.get("details",{}),"outcome":out["outcome"],"reason":out["reason"],"sent_to_human":out["human"],"trace":out["audit"]}
+    if out.get("follow_up_to"):
+        doc["follow_up_to"] = out["follow_up_to"]
+        doc["reviewed_slot"] = out["reviewed_slot"]
+    if out.get("question"):
+        doc["faq_source"] = out.get("faq_source")
+        doc["faq_retrieval"] = out.get("faq_retrieval", {})
+    return doc
 
 class DatabaseStore:
     """Postgres authoritative schedule, Mongo document audit; no real customer data."""
@@ -71,12 +82,15 @@ class DatabaseStore:
                 visit=c.fetchone()
                 if not visit:raise ValueError("Unknown visit")
                 if not visit["contact_allowed"]:raise ValueError("Customer opted out; do not contact.")
+                if args.get("follow_up_to"):
+                    c.execute("SELECT event_id, outcome, keypad FROM call_response WHERE visit_id=%s ORDER BY created_at DESC, event_id DESC LIMIT 1", (args["visit_id"],))
+                    validate_parent(c.fetchone(), args)
                 c.execute("SELECT * FROM schedule ORDER BY technician_id,slot")
                 schedule=[{**r,"visit_date":str(r["visit_date"])} for r in c.fetchall()]
                 c.execute("SELECT * FROM waiting_list ORDER BY position")
                 waiting=c.fetchall()
                 out=run_visit(**args,schedule=schedule,waiting=waiting,visit_date=str(visit["visit_date"]))
-                c.execute("INSERT INTO call_response(event_id,visit_id,keypad,reply,outcome) VALUES(%s,%s,%s,%s,%s)",(out["event_id"],out["visit_id"],out["keypad"],out.get("reply"),out["outcome"]))
+                c.execute("INSERT INTO call_response(event_id,visit_id,keypad,reply,outcome,created_at) VALUES(%s,%s,%s,%s,%s,clock_timestamp())",(out["event_id"],out["visit_id"],out["keypad"],out.get("reply"),out["outcome"]))
                 if out["outcome"]=="opt_out":
                     c.execute("UPDATE customer SET contact_allowed=false WHERE customer_id=%s",(visit["customer_id"],))
                 if out["outcome"] in ("cancelled","cancelled_waitlist_filled","rescheduled","confirmed"):

@@ -34,3 +34,29 @@ def test_mongo_handoff_and_optout(db):
     assert o["human"] and db.logs.count_documents({"sent_to_human":True})==1
     with pytest.raises(ValueError,match="opted out"):
         db.execute(visit_id="V03",keypad="1",reply="hello")
+
+
+def test_linked_clarification_live(db):
+    from repair_agent.clarification import continue_visit
+    first = db.execute(visit_id="V03", keypad="1", reply="Washer not working at 2 pm")
+    assert first["outcome"] == "missing_details"
+    original = db.logs.find_one({"event_id": first["event_id"]})
+    result = continue_visit(db, first, problem="Washer not working", landmark="blue gate",
+                            preferred_slot="14:00", reviewed=True)
+    assert result["outcome"] == "confirmed"
+    assert db.logs.find_one({"event_id": first["event_id"]}) == original
+    assert db.logs.find_one({"event_id": result["event_id"]})["follow_up_to"] == first["event_id"]
+    with pytest.raises(ValueError, match="stale"):
+        continue_visit(db, first, problem="Washer not working", landmark="blue gate",
+                       preferred_slot="14:00", reviewed=True)
+
+
+def test_faq_evidence_stored_live(db, monkeypatch):
+    monkeypatch.setenv("REPAIRFLOW_RAG_MODE", "keyword")
+    result = db.execute(visit_id="V03", keypad="1",
+                        reply="problem: washer leaking; landmark: blue gate; 14:00",
+                        question="What is the initial assessment charge?")
+    assert result["outcome"] == "confirmed"
+    record = db.logs.find_one({"event_id":result["event_id"]})
+    assert record["faq_source"] == "inspection"
+    assert record["faq_retrieval"]["method"] == "keyword"

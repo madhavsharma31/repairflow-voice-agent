@@ -23,6 +23,7 @@ class State(TypedDict, total=False):
     details: dict[str, Any]
     faq_answer: str | None
     faq_source: str | None
+    faq_retrieval: dict[str, Any]
     reason: str
     outcome: str
     schedule: list[dict]
@@ -30,6 +31,8 @@ class State(TypedDict, total=False):
     audit: list[dict]
     human: bool
     event_id: str
+    follow_up_to: str | None
+    reviewed_slot: str | None
     visit_date: str
     model_mode: str
 

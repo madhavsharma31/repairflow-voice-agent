@@ -88,3 +88,25 @@ def test_local_model_guard_and_schema(monkeypatch):
     assert result.problem=="washer leaking" and result.landmark=="blue gate"
     assert result.preferred_slot=="09:00"
     assert result.intent=="unclear"  # model disagreed, never auto-cancel
+
+@pytest.mark.parametrize("key,reply", [
+    ("1", "Please don't cancel my visit"),
+    ("1", "Can I cancel?"),
+    ("2", "Please keep my appointment"),
+    ("2", "Do not cancel"),
+    ("1", "रद्द मत करो"),
+])
+def test_uncertain_cancellation_keeps_booking(key, reply):
+    from repair_agent.storage import MemoryStore
+    db = MemoryStore()
+    before = db.snapshot()
+    result = db.execute(visit_id="V03", keypad=key, reply=reply)
+    assert result["human"]
+    assert db.snapshot() == before
+
+
+def test_final_message_matches_cancellation():
+    from repair_agent.storage import MemoryStore
+    result = MemoryStore().execute(visit_id="V03", keypad="1", reply="Actually, I will not be home")
+    assert result["outcome"] == "cancelled_waitlist_filled"
+    assert "cancelled" in result["message"].lower()
