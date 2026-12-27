@@ -122,3 +122,16 @@ Create two LangSmith traces (only mock data) via `python -m repair_agent.publish
 - [Failed run](https://aws.smith.langchain.com/public/2a843445-d724-402d-a4c2-4a58ddfef9d4/r) (controlled timeout and handoff; schedule unchanged).
 
 Both shared API endpoints returned HTTP 200 without credentials and the success/error outcomes matched. See [trace evidence](docs/trace-status.md).
+
+## Voice setup (optional)
+
+The simulator still supports typed responses. In Custom, expand Record a customer reply. Use fictional data only. Review and correct the transcript before pressing Run agent. The keypad remains manual. No phone calls are placed. Windows speech synthesis reads the English decision with the installed system voice.
+
+To enable English and Hindi transcription, run these commands once with network access in the activated project environment. The model download uses disk space and internet bandwidth.
+
+```powershell
+python -m pip install faster-whisper
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-base', local_dir='models/whisper-base')"
+```
+
+Restart Streamlit from the repository root. Alternatively set REPAIRFLOW_WHISPER_DIR to an existing local faster-whisper multilingual model directory. Audio transcription runs on CPU. For a fully local simulation select offline or local and disable hosted tracing. The transcript enters the usual audit workflow when submitted.
