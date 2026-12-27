@@ -31,14 +31,22 @@ with st.form("call"):
     reply=st.text_area("Customer response (Hindi or English)",value=case[2] if case else "",placeholder="What is the appliance problem? What landmark is nearby? Which exact time works: 09:00, 11:00, 14:00 or 16:00?")
     question=st.text_input("FAQ question (optional)",value=case[3] if case else "")
     run=st.form_submit_button("Run agent",type="primary")
+if st.session_state.get("last_context") != (storage, mode, selected):
+    st.session_state.pop("last", None)
 if run:
+    st.session_state.pop("last", None)
+    st.session_state.last_context = (storage, mode, selected)
     try:st.session_state.last=db.execute(visit_id=visit,keypad=key,reply=reply,question=question,model_mode=mode)
-    except Exception as e:st.error(f"Run failed: {type(e).__name__}: {e}")
+    except Exception as e:st.error(f"Run failed ({type(e).__name__}). Check the visit and service availability.")
 if last:=st.session_state.get("last"):
     left,right=st.columns(2)
     with left:
         st.subheader("Agent decision");st.metric("Outcome",last["outcome"].replace("_"," ").title())
-        st.write(last["reason"]);st.write(last["message"])
+        st.write(last["reason"])
+        if last["human"]:
+            st.warning("Human follow-up required")
+        if last.get("faq_source"):
+            st.caption(f"Approved FAQ source: {last['faq_source']}")
         if last.get("audit_pending"):st.warning("MongoDB audit pending; committed safely in the PostgreSQL outbox.")
         if last.get("faq_answer"):st.info(last["faq_answer"])
         st.subheader("Structured details");st.json(last.get("details",{}))

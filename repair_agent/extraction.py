@@ -15,11 +15,22 @@ CANCEL=re.compile(r"will not be home|won't be home|not at home|cancel|नही�
 VAGUE=re.compile(r"sometime|maybe|after lunch|कभी|शायद|दोपहर के बाद",re.I)
 RESCHED=re.compile(r"reschedul|change.*slot|change.*time|समय बदल|फिर से|नया समय",re.I)
 
+# A cancellation keyword alone cannot resolve negation or a question.
+UNCERTAIN_CANCEL = re.compile(
+    r"\b(?:not|never|no|don['’]?t|cannot|can['’]?t|avoid|stop|undo|reverse|maybe|might|if|can|could|should|how|what|whether)\b"
+    r"|[?？]|नहीं|मत|क्या|\bnahi\b|\bmat\b", re.I
+)
+
+
 def heuristic(txt:str,intent:str)->Details:
     raw=txt.strip(); low=raw.lower()
     status=intent if intent in ("confirm","cancel","reschedule") else "unclear"
     if OPTOUT.search(raw): status="opt_out"
-    elif CANCEL.search(raw): status="cancel"
+    elif CANCEL.search(raw):
+        uncertain = UNCERTAIN_CANCEL.search(raw) and re.search(
+            r"cancel|रद्द|कैंसिल", raw, re.I
+        )
+        status = "unclear" if uncertain else "cancel"
     elif RESCHED.search(raw): status="reschedule"
     elif VAGUE.search(raw): status="unclear"
     slot=None
